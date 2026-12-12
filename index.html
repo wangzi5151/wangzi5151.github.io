@@ -396,10 +396,10 @@
     .nav-inner{
       border-color:rgba(255,255,255,.82);
       background:
-        radial-gradient(460px circle at var(--gx) var(--gy), rgba(255,255,255,.82), rgba(255,255,255,0) 44%),
-        radial-gradient(240px 90px at 12% -30%, rgba(255,255,255,.75), rgba(255,255,255,0) 70%),
-        radial-gradient(280px 110px at 88% 130%, rgba(240,201,184,.5), rgba(240,201,184,0) 72%),
-        linear-gradient(135deg, rgba(255,255,255,.5), rgba(255,255,255,.16) 38%, rgba(250,238,224,.3) 72%, rgba(255,255,255,.26));
+        radial-gradient(460px circle at var(--gx) var(--gy), rgba(255,255,255,.5), rgba(255,255,255,0) 44%),
+        radial-gradient(240px 90px at 12% -30%, rgba(255,255,255,.42), rgba(255,255,255,0) 70%),
+        radial-gradient(280px 110px at 88% 130%, rgba(240,201,184,.28), rgba(240,201,184,0) 72%),
+        linear-gradient(135deg, rgba(255,255,255,.27), rgba(255,255,255,.07) 38%, rgba(250,238,224,.15) 72%, rgba(255,255,255,.13));
       -webkit-backdrop-filter:blur(18px) saturate(190%) contrast(1.04) brightness(1.08);
       backdrop-filter:blur(18px) saturate(190%) contrast(1.04) brightness(1.08);
       box-shadow:
@@ -420,6 +420,10 @@
         linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.08) 76%, rgba(255,255,255,0));
     }
     .nav.scrolled .nav-inner{
+      background:
+        radial-gradient(460px circle at var(--gx) var(--gy), rgba(255,255,255,.46), rgba(255,255,255,0) 44%),
+        radial-gradient(240px 90px at 12% -30%, rgba(255,255,255,.4), rgba(255,255,255,0) 70%),
+        linear-gradient(135deg, rgba(255,255,255,.32), rgba(255,255,255,.1) 42%, rgba(250,238,224,.2) 78%, rgba(255,255,255,.16));
       -webkit-backdrop-filter:blur(20px) saturate(200%) contrast(1.05) brightness(1.09);
       backdrop-filter:blur(20px) saturate(200%) contrast(1.05) brightness(1.09);
       box-shadow:
@@ -437,10 +441,11 @@
       padding:5px;
       width:37px; height:37px;
       border-radius:50%;
-      background:linear-gradient(145deg, rgba(255,255,255,.78), rgba(255,255,255,.28));
+      background:linear-gradient(145deg, rgba(255,255,255,.5), rgba(255,255,255,.16));
       border:1px solid rgba(255,255,255,.8);
       box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset 0 -4px 8px rgba(201,100,66,.14), 0 6px 14px rgba(93,64,42,.12);
     }
+    .brand,.nav-links a{text-shadow:0 1px 10px rgba(255,255,255,.6)}
     .nav-links a{
       padding:7px 13px;
       border-radius:999px;
@@ -448,7 +453,7 @@
     }
     .nav-links a::after{display:none}
     .nav-links a:hover{
-      background:linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.34));
+      background:linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,.2));
       box-shadow:inset 0 1px 0 rgba(255,255,255,.98), inset 0 -1px 0 rgba(255,255,255,.4), 0 6px 14px rgba(93,64,42,.1);
     }
     .nav .btn-dark{
@@ -464,8 +469,8 @@
     .eyebrow,.btn-ghost,.chip{
       position:relative;
       background:
-        radial-gradient(160px 60px at 22% -30%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-        linear-gradient(145deg, rgba(255,255,255,.72), rgba(255,255,255,.3) 58%, rgba(250,238,224,.44));
+        radial-gradient(160px 60px at 22% -30%, rgba(255,255,255,.62), rgba(255,255,255,0) 72%),
+        linear-gradient(145deg, rgba(255,255,255,.42), rgba(255,255,255,.15) 58%, rgba(250,238,224,.24));
       border-color:rgba(255,255,255,.86);
       box-shadow:
         0 14px 30px rgba(93,64,42,.12),
@@ -476,8 +481,8 @@
     .chip{position:absolute}
     .toolbar,.stats,.panel{
       background:
-        radial-gradient(520px 180px at 12% -20%, rgba(255,255,255,.82), rgba(255,255,255,0) 68%),
-        linear-gradient(150deg, rgba(255,255,255,.7), rgba(255,255,255,.34) 56%, rgba(250,238,224,.46));
+        radial-gradient(520px 180px at 12% -20%, rgba(255,255,255,.5), rgba(255,255,255,0) 68%),
+        linear-gradient(150deg, rgba(255,255,255,.42), rgba(255,255,255,.17) 56%, rgba(250,238,224,.25));
       border-color:rgba(255,255,255,.84);
       box-shadow:
         0 22px 48px rgba(93,64,42,.11),
