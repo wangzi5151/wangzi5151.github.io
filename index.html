@@ -4,439 +4,258 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>wangzi5151 — 让旧设备，重新开始思考</title>
-  <meta name="description" content="wangzi5151 的个人开发者主页：本地优先、零依赖、离线可用的开源工具。mesh 个人 AI 网格、flash-llama 安卓本地大模型、GitHub 完全指南。">
+  <meta name="description" content="wangzi5151 的个人开发者主页：26 个本地优先、零依赖、离线可用的开源项目。mesh 个人 AI 网格、flash-llama 安卓本地大模型、GitHub 完全指南、zenfocus、mcpscope 等。">
   <link rel="canonical" href="https://wangzi5151.github.io/">
   <style>
-    :root {
-      color-scheme: light;
-      --canvas: #faf9f5;
-      --parchment: #f5f4ed;
-      --card: #ffffff;
-      --card-warm: #efe9de;
-      --ink: #141413;
-      --body: #3d3d3a;
-      --muted: #6c6a64;
-      --faint: #8e8b82;
-      --clay: #c96442;
-      --clay-bright: #d97757;
-      --clay-deep: #a9583e;
-      --hairline: #e8e6dc;
-      --dark: #141413;
-      --dark-2: #1f1e1d;
-      --dark-card: #262624;
-      --serif: Georgia, "Times New Roman", "Songti SC", "STSong", "SimSun", serif;
-      --sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    :root{
+      color-scheme:light;
+      --canvas:#faf9f5; --parchment:#f5f4ed; --card:#fff; --card-warm:#efe9de;
+      --ink:#141413; --body:#3d3d3a; --muted:#6c6a64; --faint:#8e8b82;
+      --clay:#c96442; --clay-bright:#d97757; --clay-deep:#a9583e; --gold:#d9a441;
+      --hairline:#e8e6dc; --dark:#141413; --dark-2:#1f1e1d; --dark-card:#262624;
+      --serif:Georgia,"Times New Roman","Songti SC","STSong","SimSun",serif;
+      --sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+      --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--canvas);
-      color: var(--body);
-      font-family: var(--sans);
-      font-size: 17px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; }
-    ::selection { background: rgba(217,119,87,.28); }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--canvas);color:var(--body);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{color:inherit}
+    ::selection{background:rgba(217,119,87,.3)}
+    #progress{position:fixed;inset:0 auto auto 0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--clay),var(--gold),var(--clay-bright));transition:width .08s linear}
 
-    /* ---------- nav ---------- */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(250,249,245,.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--hairline);
-    }
-    .nav-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      gap: 32px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--serif);
-      font-size: 21px;
-      color: var(--ink);
-      text-decoration: none;
-      letter-spacing: -.01em;
-    }
-    .brand-mark { flex: none; }
-    .nav-links { display: flex; gap: 26px; margin-left: auto; }
-    .nav-links a { color: var(--body); text-decoration: none; font-size: 15px; }
-    .nav-links a:hover { color: var(--ink); }
-    .btn {
-      display: inline-block;
-      padding: 11px 22px;
-      border-radius: 999px;
-      font-size: 15px;
-      font-weight: 550;
-      text-decoration: none;
-      border: 1px solid transparent;
-      transition: background .18s ease, border-color .18s ease, transform .18s ease;
-    }
-    .btn-dark { background: var(--ink); color: #fff; }
-    .btn-dark:hover { background: #2c2c2a; }
-    .btn-clay { background: var(--clay); color: #fff; }
-    .btn-clay:hover { background: var(--clay-deep); }
-    .btn-ghost { border-color: #d8d2c4; color: var(--ink); background: transparent; }
-    .btn-ghost:hover { border-color: var(--ink); }
-    .btn-light { background: var(--canvas); color: var(--ink); }
-    .btn-light:hover { background: #fff; }
-    .nav .btn { padding: 8px 18px; }
+    /* ambient animated background */
+    .ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--canvas)}
+    .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;will-change:transform}
+    .orb-a{width:560px;height:560px;left:-180px;top:-220px;background:radial-gradient(circle at 35% 35%,#f3c6ae,#e8a37e 60%,transparent 72%);animation:drift-a 22s ease-in-out infinite alternate}
+    .orb-b{width:640px;height:640px;right:-260px;top:6%;background:radial-gradient(circle at 40% 40%,#f6e3bd,#ecd3a0 58%,transparent 72%);animation:drift-b 27s ease-in-out infinite alternate}
+    .orb-c{width:520px;height:520px;left:32%;top:58%;background:radial-gradient(circle at 40% 40%,#e9dcc8,#dcc7a8 60%,transparent 72%);opacity:.38;animation:drift-c 31s ease-in-out infinite alternate}
+    @keyframes drift-a{from{transform:translate(0,0) scale(1)}to{transform:translate(130px,90px) scale(1.14)}}
+    @keyframes drift-b{from{transform:translate(0,0) scale(1.08)}to{transform:translate(-150px,130px) scale(.94)}}
+    @keyframes drift-c{from{transform:translate(0,40px)}to{transform:translate(-110px,-70px)}}
+    .grain{position:absolute;inset:0;opacity:.35;background-image:radial-gradient(rgba(20,20,19,.055) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000 0,transparent 72%)}
 
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    /* nav */
+    .nav{position:sticky;top:0;z-index:40;background:rgba(250,249,245,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--hairline)}
+    .nav-inner{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:30px}
+    .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:21px;color:var(--ink);text-decoration:none}
+    .brand svg{animation:spin-slow 26s linear infinite}
+    @keyframes spin-slow{to{transform:rotate(360deg)}}
+    .nav-links{display:flex;gap:25px;margin-left:auto}
+    .nav-links a{color:var(--body);text-decoration:none;font-size:15px;position:relative;padding:3px 0}
+    .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--clay);border-radius:2px;transition:width .28s ease}
+    .nav-links a:hover{color:var(--ink)}
+    .nav-links a:hover::after{width:100%}
+    .btn{display:inline-block;padding:11px 22px;border-radius:999px;font-size:15px;font-weight:550;text-decoration:none;border:1px solid transparent;transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;will-change:transform}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-dark{background:var(--ink);color:#fff}
+    .btn-dark:hover{background:#2c2c2a;box-shadow:0 12px 26px rgba(20,20,19,.18)}
+    .btn-clay{background:linear-gradient(135deg,var(--clay-bright),var(--clay));color:#fff}
+    .btn-clay:hover{box-shadow:0 12px 28px rgba(201,100,66,.35)}
+    .btn-ghost{border-color:#d8d2c4;color:var(--ink);background:rgba(255,255,255,.45)}
+    .btn-ghost:hover{border-color:var(--ink)}
+    .btn-light{background:var(--canvas);color:var(--ink)}
+    .nav .btn{padding:8px 18px}
+    .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 
-    /* ---------- hero ---------- */
-    .hero { text-align: center; padding: 96px 0 64px; }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--clay-deep);
-      border: 1px solid var(--hairline);
-      background: var(--parchment);
-      border-radius: 999px;
-      padding: 6px 14px;
-    }
-    .eyebrow::before {
-      content: "";
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: var(--clay-bright);
-    }
-    h1 {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(44px, 7.2vw, 84px);
-      line-height: 1.12;
-      letter-spacing: -.015em;
-      color: var(--ink);
-      margin: 30px auto 24px;
-      max-width: 880px;
-    }
-    h1 em { font-style: normal; color: var(--clay); }
-    .lede {
-      font-size: clamp(17px, 2.4vw, 20px);
-      color: var(--muted);
-      max-width: 680px;
-      margin: 0 auto;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-      margin-top: 36px;
-    }
-    .hero-actions .btn { padding: 13px 28px; font-size: 16px; }
+    /* reveal */
+    .reveal{opacity:0;transform:translateY(34px);transition:opacity .85s cubic-bezier(.2,.65,.25,1),transform .85s cubic-bezier(.2,.65,.25,1)}
+    .reveal.in{opacity:1;transform:none}
+    .reveal[data-delay="1"]{transition-delay:.1s}.reveal[data-delay="2"]{transition-delay:.2s}.reveal[data-delay="3"]{transition-delay:.3s}
 
-    /* ---------- product surface ---------- */
-    .stage {
-      margin: 56px auto 0;
-      max-width: 980px;
-      background: var(--dark);
-      border-radius: 24px;
-      padding: clamp(22px, 4vw, 44px);
-      text-align: left;
-      color: #e8e6dc;
-      box-shadow: 0 30px 70px rgba(20,20,19,.18);
-    }
-    .stage-head {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 20px;
-      align-items: baseline;
-      justify-content: space-between;
-      border-bottom: 1px solid #33322f;
-      padding-bottom: 18px;
-      margin-bottom: 24px;
-    }
-    .stage-title { font-family: var(--serif); font-size: 26px; color: #faf9f5; }
-    .stage-sub { color: #a8a49a; font-size: 14px; }
-    .stage-grid {
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap: clamp(20px, 4vw, 44px);
-      align-items: center;
-    }
-    .mesh-art { width: 100%; height: auto; display: block; }
-    .terminal {
-      background: var(--dark-card);
-      border: 1px solid #383733;
-      border-radius: 14px;
-      padding: 18px 20px;
-      font-family: var(--mono);
-      font-size: 14px;
-      line-height: 1.9;
-      overflow-x: auto;
-      white-space: nowrap;
-    }
-    .terminal .prompt { color: var(--clay-bright); }
-    .terminal .dim { color: #8e8b82; }
-    .terminal .ok { color: #9bc48a; }
-    .stage-note { color: #a8a49a; font-size: 15px; margin: 18px 2px 0; }
-    .stage-note code {
-      font-family: var(--mono);
-      font-size: .92em;
-      color: #f0c9b8;
-    }
+    /* hero */
+    .hero{text-align:center;padding:104px 0 58px;position:relative}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay-deep);border:1px solid var(--hairline);background:rgba(245,244,237,.85);border-radius:999px;padding:7px 15px;animation:fade-down .9s ease both}
+    .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--clay-bright);animation:pulse-dot 1.8s ease-in-out infinite}
+    @keyframes pulse-dot{0%,100%{box-shadow:0 0 0 0 rgba(217,119,87,.55)}50%{box-shadow:0 0 0 7px rgba(217,119,87,0)}}
+    @keyframes fade-down{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+    h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,7.4vw,88px);line-height:1.12;letter-spacing:-.015em;color:var(--ink);margin:32px auto 24px;max-width:900px;animation:hero-in 1.05s cubic-bezier(.2,.65,.25,1) .08s both}
+    @keyframes hero-in{from{opacity:0;transform:translateY(38px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+    h1 .shine{font-style:normal;background:linear-gradient(100deg,var(--clay-deep) 10%,var(--clay-bright) 38%,var(--gold) 52%,var(--clay) 68%,var(--clay-deep) 92%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5.5s ease-in-out infinite}
+    @keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+    .lede{font-size:clamp(17px,2.4vw,20px);color:var(--muted);max-width:700px;margin:0 auto;animation:hero-in 1.05s cubic-bezier(.2,.65,.25,1) .22s both}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px;animation:hero-in 1.05s cubic-bezier(.2,.65,.25,1) .36s both}
+    .hero-actions .btn{padding:13px 28px;font-size:16px}
 
-    /* ---------- stats ---------- */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0;
-      margin: 72px 0 8px;
-      border-top: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
-    }
-    .stat { padding: 28px 18px; text-align: center; }
-    .stat + .stat { border-left: 1px solid var(--hairline); }
-    .stat-num {
-      font-family: var(--serif);
-      font-size: clamp(30px, 4vw, 42px);
-      color: var(--ink);
-      line-height: 1.1;
-    }
-    .stat-label { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    /* stage */
+    .stage-wrap{position:relative;max-width:1000px;margin:60px auto 0;perspective:1200px;animation:hero-in 1.15s cubic-bezier(.2,.65,.25,1) .5s both}
+    .stage-glow{position:absolute;inset:-26px;border-radius:40px;background:conic-gradient(from 120deg,rgba(217,119,87,.0),rgba(217,119,87,.4),rgba(217,164,65,.32),rgba(217,119,87,0) 62%);filter:blur(28px);animation:glow-spin 9s linear infinite;z-index:0}
+    @keyframes glow-spin{to{transform:rotate(360deg)}}
+    .stage{position:relative;z-index:1;background:linear-gradient(160deg,#201f1d,var(--dark) 55%);border:1px solid #33322f;border-radius:26px;padding:clamp(22px,4vw,44px);text-align:left;color:#e8e6dc;box-shadow:0 36px 80px rgba(20,20,19,.24);transform-style:preserve-3d;transition:transform .35s ease}
+    .chip{position:absolute;z-index:2;font-family:var(--mono);font-size:12.5px;color:var(--ink);background:rgba(250,249,245,.94);border:1px solid var(--hairline);border-radius:999px;padding:6px 13px;box-shadow:0 12px 28px rgba(20,20,19,.13);animation:float-chip 5.2s ease-in-out infinite}
+    .chip-a{left:-16px;top:34px}.chip-b{right:-12px;top:96px;animation-delay:-1.6s}.chip-c{left:26px;bottom:-16px;animation-delay:-3.1s}.chip-d{right:44px;bottom:-16px;animation-delay:-.8s}
+    @keyframes float-chip{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-11px) rotate(1.4deg)}}
+    .stage-head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:baseline;justify-content:space-between;border-bottom:1px solid #33322f;padding-bottom:18px;margin-bottom:24px}
+    .stage-title{font-family:var(--serif);font-size:27px;color:#faf9f5}
+    .stage-sub{color:#a8a49a;font-size:14px}
+    .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9bc48a;margin-right:7px;animation:pulse-dot 1.8s infinite}
+    .stage-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,4vw,44px);align-items:center}
+    .mesh-art{width:100%;height:auto;display:block}
+    .flow-line{stroke-dasharray:5 7;animation:dash-flow 1.5s linear infinite}
+    @keyframes dash-flow{to{stroke-dashoffset:-24}}
+    .node-box{transition:transform .3s ease;transform-origin:center;transform-box:fill-box}
+    .node-box:hover{transform:scale(1.06)}
+    .terminal{background:rgba(38,38,36,.92);border:1px solid #383733;border-radius:14px;padding:18px 20px;font-family:var(--mono);font-size:14px;line-height:1.95;min-height:196px;overflow-x:auto}
+    .terminal .prompt{color:var(--clay-bright)} .terminal .dim{color:#8e8b82} .terminal .ok{color:#9bc48a}
+    .cursor{display:inline-block;width:8px;height:16px;background:var(--clay-bright);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+    @keyframes blink{50%{opacity:0}}
+    .stage-note{color:#a8a49a;font-size:15px;margin:18px 2px 0}
+    .stage-note code{font-family:var(--mono);font-size:.92em;color:#f0c9b8}
 
-    /* ---------- sections ---------- */
-    section { padding: 84px 0 8px; }
-    .section-head { max-width: 720px; margin-bottom: 40px; }
-    .kicker {
-      font-size: 13px;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--clay-deep);
-      margin-bottom: 14px;
-    }
-    h2 {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(34px, 4.6vw, 52px);
-      line-height: 1.16;
-      letter-spacing: -.01em;
-      color: var(--ink);
-      margin: 0 0 16px;
-    }
-    .section-head p { color: var(--muted); font-size: 18px; margin: 0; }
+    /* marquee */
+    .marquee{margin:76px 0 4px;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+    .marquee-track{display:flex;gap:0;width:max-content;animation:marquee 38s linear infinite;padding:15px 0}
+    .marquee:hover .marquee-track{animation-play-state:paused}
+    .marquee span{font-family:var(--serif);font-size:19px;color:var(--muted);padding:0 22px;white-space:nowrap}
+    .marquee b{color:var(--clay);font-weight:400}
+    @keyframes marquee{to{transform:translateX(-50%)}}
 
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--hairline);
-      border-radius: 20px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: #ddd5c3;
-      box-shadow: 0 18px 40px rgba(20,20,19,.07);
-    }
-    .card.featured {
-      grid-column: span 2;
-      background: var(--card-warm);
-      border-color: #e3dac8;
-    }
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .card-icon {
-      width: 44px; height: 44px;
-      border-radius: 12px;
-      background: var(--parchment);
-      border: 1px solid var(--hairline);
-      display: grid;
-      place-items: center;
-      color: var(--clay);
-      flex: none;
-    }
-    .featured .card-icon { background: rgba(255,255,255,.55); }
-    .card-lang {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--faint);
-      letter-spacing: .06em;
-      text-transform: uppercase;
-    }
-    .card h3 {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: 27px;
-      color: var(--ink);
-      margin: 0 0 10px;
-      line-height: 1.25;
-    }
-    .card p { color: var(--muted); margin: 0 0 22px; font-size: 16px; }
-    .card-link {
-      margin-top: auto;
-      color: var(--clay-deep);
-      font-weight: 550;
-      font-size: 15px;
-      text-decoration: none;
-    }
-    .card-link:hover { text-decoration: underline; }
-    .card-link::after { content: " →"; }
+    /* stats */
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);margin:54px 0 8px;border:1px solid var(--hairline);border-radius:22px;background:rgba(255,255,255,.55);backdrop-filter:blur(8px);overflow:hidden}
+    .stat{padding:30px 18px;text-align:center}
+    .stat+.stat{border-left:1px solid var(--hairline)}
+    .stat-num{font-family:var(--serif);font-size:clamp(32px,4.4vw,46px);color:var(--ink);line-height:1.1}
+    .stat-num i{font-style:normal;color:var(--clay)}
+    .stat-label{color:var(--muted);font-size:14px;margin-top:6px}
 
-    /* ---------- principles ---------- */
-    .principles { border-top: 1px solid var(--hairline); }
-    .principle {
-      display: grid;
-      grid-template-columns: 90px 1fr 1.4fr;
-      gap: 24px;
-      align-items: baseline;
-      padding: 30px 4px;
-      border-bottom: 1px solid var(--hairline);
-    }
-    .principle-num {
-      font-family: var(--serif);
-      font-size: 20px;
-      color: var(--clay);
-    }
-    .principle h3 {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: 26px;
-      color: var(--ink);
-      margin: 0;
-    }
-    .principle p { color: var(--muted); margin: 0; }
+    section{padding:92px 0 8px}
+    .section-head{max-width:740px;margin-bottom:38px}
+    .kicker{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--clay-deep);margin-bottom:14px;display:flex;align-items:center;gap:12px}
+    .kicker::after{content:"";height:1px;width:56px;background:linear-gradient(90deg,var(--clay-bright),transparent)}
+    h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.8vw,54px);line-height:1.16;letter-spacing:-.01em;color:var(--ink);margin:0 0 16px}
+    .section-head p{color:var(--muted);font-size:18px;margin:0}
 
-    /* ---------- guide band ---------- */
-    .band {
-      margin-top: 84px;
-      background: var(--parchment);
-      border: 1px solid var(--hairline);
-      border-radius: 24px;
-      padding: clamp(32px, 5vw, 56px);
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: clamp(28px, 5vw, 64px);
-      align-items: center;
-    }
-    .band h2 { margin-bottom: 14px; }
-    .band p { color: var(--muted); font-size: 18px; margin: 0 0 28px; }
-    .book {
-      background: var(--card);
-      border: 1px solid var(--hairline);
-      border-radius: 16px;
-      padding: 28px;
-      box-shadow: 0 16px 36px rgba(20,20,19,.06);
-    }
-    .book-title { font-family: var(--serif); font-size: 23px; color: var(--ink); line-height: 1.35; }
-    .book-meta { color: var(--faint); font-size: 14px; margin: 10px 0 18px; }
-    .book ul { margin: 0; padding: 0; list-style: none; }
-    .book li {
-      padding: 9px 0;
-      border-top: 1px solid var(--hairline);
-      color: var(--body);
-      font-size: 15px;
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .book li span:last-child { color: var(--faint); font-family: var(--mono); font-size: 13px; }
+    /* flagship */
+    .flagships{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-bottom:18px}
+    .flagship{position:relative;overflow:hidden;border-radius:24px;padding:clamp(28px,4vw,42px);border:1px solid var(--hairline);background:linear-gradient(150deg,#f3ead9,var(--card-warm) 58%,#e9dcc4)}
+    .flagship.dark{background:linear-gradient(155deg,#26241f,var(--dark) 60%);color:#e8e6dc;border-color:#33322f}
+    .flagship::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-130px;top:-150px;background:radial-gradient(circle,rgba(217,119,87,.42),transparent 68%);animation:flag-pulse 6s ease-in-out infinite alternate}
+    @keyframes flag-pulse{from{transform:scale(1);opacity:.75}to{transform:scale(1.22);opacity:1}}
+    .flagship>*{position:relative}
+    .flagship .tagline{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--clay-deep)}
+    .flagship.dark .tagline{color:var(--clay-bright)}
+    .flagship h3{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4vw,44px);line-height:1.18;color:var(--ink);margin:14px 0 14px}
+    .flagship.dark h3{color:#faf9f5}
+    .flagship p{color:var(--muted);margin:0 0 24px;max-width:520px}
+    .flagship.dark p{color:#a8a49a}
+    .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+    .pill{font-size:13px;border:1px solid rgba(20,20,19,.16);border-radius:999px;padding:4px 12px;color:var(--body);background:rgba(255,255,255,.45)}
+    .dark .pill{border-color:#45433d;color:#d8d4c8;background:rgba(255,255,255,.05)}
 
-    /* ---------- cta ---------- */
-    .cta {
-      margin: 84px 0 96px;
-      background: var(--dark);
-      border-radius: 24px;
-      padding: clamp(44px, 7vw, 80px) clamp(28px, 6vw, 72px);
-      text-align: center;
-      color: #e8e6dc;
-    }
-    .cta h2 { color: #faf9f5; max-width: 640px; margin-left: auto; margin-right: auto; }
-    .cta p { color: #a8a49a; max-width: 560px; margin: 0 auto 32px; font-size: 18px; }
-    .cta .hero-actions { margin-top: 0; }
+    /* filters + project grid */
+    .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 26px}
+    .filter-btn{appearance:none;border:1px solid #d8d2c4;background:rgba(255,255,255,.6);color:var(--body);border-radius:999px;padding:9px 18px;font-size:15px;font-family:var(--sans);cursor:pointer;transition:all .22s ease}
+    .filter-btn:hover{border-color:var(--ink);color:var(--ink);transform:translateY(-1px)}
+    .filter-btn.active{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 10px 22px rgba(20,20,19,.16)}
+    .search{margin-left:auto;position:relative}
+    .search input{width:240px;max-width:72vw;padding:10px 16px 10px 38px;border-radius:999px;border:1px solid #d8d2c4;background:rgba(255,255,255,.75);font-size:15px;font-family:var(--sans);color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+    .search input:focus{border-color:var(--clay);box-shadow:0 0 0 4px rgba(217,119,87,.16)}
+    .search::before{content:"⌕";position:absolute;left:14px;top:50%;transform:translateY(-54%);color:var(--faint);font-size:18px}
+    .result-count{color:var(--faint);font-size:14px;margin:-12px 0 18px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{position:relative;overflow:hidden;background:rgba(255,255,255,.88);border:1px solid var(--hairline);border-radius:20px;padding:26px;display:flex;flex-direction:column;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease,opacity .3s ease;transform-style:preserve-3d;will-change:transform}
+    .card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(217,119,87,.15),transparent 46%);opacity:0;transition:opacity .3s ease;pointer-events:none}
+    .card:hover{border-color:#ddd5c3;box-shadow:0 22px 46px rgba(20,20,19,.09)}
+    .card:hover::before{opacity:1}
+    .card.hide{display:none}
+    .card.pop{animation:card-pop .5s cubic-bezier(.2,.8,.3,1.2) both}
+    @keyframes card-pop{from{opacity:0;transform:translateY(22px) scale(.965)}to{opacity:1;transform:none}}
+    .card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;position:relative}
+    .card-icon{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,var(--parchment),#ece4d2);border:1px solid var(--hairline);display:grid;place-items:center;color:var(--clay);flex:none;font-family:var(--serif);font-size:19px;transition:transform .35s cubic-bezier(.2,.8,.3,1.4)}
+    .card:hover .card-icon{transform:rotate(-7deg) scale(1.1)}
+    .card-meta{font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.05em;text-transform:uppercase;text-align:right}
+    .card h3{font-family:var(--serif);font-weight:400;font-size:25px;color:var(--ink);margin:0 0 9px;line-height:1.28;position:relative;word-break:break-word}
+    .card p{color:var(--muted);margin:0 0 20px;font-size:15.5px;position:relative}
+    .card-link{margin-top:auto;color:var(--clay-deep);font-weight:550;font-size:15px;text-decoration:none;position:relative}
+    .card-link::after{content:" →";display:inline-block;transition:transform .22s ease}
+    .card-link:hover{text-decoration:underline}
+    .card-link:hover::after{transform:translateX(4px)}
+    .empty{display:none;text-align:center;color:var(--muted);padding:52px 20px;border:1px dashed #d8d2c4;border-radius:20px;background:rgba(255,255,255,.5)}
+    .empty.show{display:block}
 
-    /* ---------- footer ---------- */
-    footer { background: var(--dark); color: #a8a49a; }
-    .footer-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 56px 24px 40px;
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr 1fr;
-      gap: 36px;
-    }
-    .footer-brand {
-      font-family: var(--serif);
-      font-size: 24px;
-      color: #faf9f5;
-      margin-bottom: 12px;
-    }
-    footer h4 {
-      color: #faf9f5;
-      font-size: 14px;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      margin: 4px 0 16px;
-      font-weight: 600;
-    }
-    footer ul { list-style: none; margin: 0; padding: 0; }
-    footer li { margin: 9px 0; }
-    footer a { color: #a8a49a; text-decoration: none; font-size: 15px; }
-    footer a:hover { color: #faf9f5; }
-    .footer-bottom {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 22px 24px 34px;
-      border-top: 1px solid #2c2c2a;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 28px;
-      justify-content: space-between;
-      font-size: 14px;
-      color: #77736a;
-    }
+    /* languages */
+    .lang-panel{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .panel{background:rgba(255,255,255,.72);border:1px solid var(--hairline);border-radius:22px;padding:30px}
+    .panel h3{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--ink);margin:0 0 22px}
+    .lang-row{display:grid;grid-template-columns:96px 1fr 34px;gap:14px;align-items:center;margin:13px 0;font-size:15px}
+    .lang-name{color:var(--body);font-family:var(--mono);font-size:13.5px}
+    .bar{height:9px;border-radius:99px;background:#ece7da;overflow:hidden}
+    .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--clay),var(--clay-bright),var(--gold));transition:width 1.25s cubic-bezier(.2,.7,.25,1)}
+    .lang-num{color:var(--faint);font-family:var(--mono);font-size:13px;text-align:right}
+    .timeline{position:relative;margin-left:8px;padding-left:26px;border-left:1px solid #ddd5c3}
+    .t-item{position:relative;padding:0 0 24px}
+    .t-item:last-child{padding-bottom:2px}
+    .t-item::before{content:"";position:absolute;left:-32.5px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--canvas);border:3px solid var(--clay);transition:transform .25s ease}
+    .t-item:hover::before{transform:scale(1.45)}
+    .t-date{font-family:var(--mono);font-size:12.5px;color:var(--clay-deep);letter-spacing:.06em}
+    .t-item h4{margin:3px 0 4px;color:var(--ink);font-size:17px;font-weight:600}
+    .t-item p{margin:0;color:var(--muted);font-size:15px}
 
-    @media (max-width: 900px) {
-      .grid { grid-template-columns: 1fr 1fr; }
-      .card.featured { grid-column: span 2; }
-      .stage-grid, .band { grid-template-columns: 1fr; }
-      .footer-inner { grid-template-columns: 1fr 1fr; }
-      .principle { grid-template-columns: 56px 1fr; }
-      .principle p { grid-column: 2; }
+    /* principles */
+    .principles{border-top:1px solid var(--hairline)}
+    .principle{display:grid;grid-template-columns:90px 1fr 1.4fr;gap:24px;align-items:baseline;padding:31px 6px;border-bottom:1px solid var(--hairline);transition:background .25s ease,padding-left .25s ease;border-radius:6px}
+    .principle:hover{background:rgba(255,255,255,.62);padding-left:16px}
+    .principle-num{font-family:var(--serif);font-size:21px;color:var(--clay)}
+    .principle h3{font-family:var(--serif);font-weight:400;font-size:27px;color:var(--ink);margin:0}
+    .principle p{color:var(--muted);margin:0}
+
+    /* cta + footer */
+    .cta{position:relative;overflow:hidden;margin:92px 0 100px;background:linear-gradient(155deg,#28251f,var(--dark) 58%);border-radius:26px;padding:clamp(48px,7vw,84px) clamp(28px,6vw,72px);text-align:center;color:#e8e6dc}
+    .cta::before,.cta::after{content:"";position:absolute;border-radius:50%;filter:blur(8px)}
+    .cta::before{width:420px;height:420px;left:-160px;top:-210px;background:radial-gradient(circle,rgba(217,119,87,.5),transparent 68%);animation:flag-pulse 7s ease-in-out infinite alternate}
+    .cta::after{width:380px;height:380px;right:-140px;bottom:-220px;background:radial-gradient(circle,rgba(217,164,65,.38),transparent 68%);animation:flag-pulse 8.5s ease-in-out infinite alternate-reverse}
+    .cta>*{position:relative;z-index:1}
+    .cta h2{color:#faf9f5;max-width:660px;margin-left:auto;margin-right:auto}
+    .cta p{color:#a8a49a;max-width:580px;margin:0 auto 34px;font-size:18px}
+    footer{background:var(--dark);color:#a8a49a}
+    .footer-inner{max-width:1180px;margin:0 auto;padding:58px 24px 42px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+    .footer-brand{font-family:var(--serif);font-size:25px;color:#faf9f5;margin-bottom:12px}
+    footer h4{color:#faf9f5;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;margin:4px 0 16px}
+    footer ul{list-style:none;margin:0;padding:0} footer li{margin:9px 0}
+    footer a{color:#a8a49a;text-decoration:none;font-size:15px;transition:color .2s,padding-left .2s}
+    footer a:hover{color:#faf9f5;padding-left:4px}
+    .footer-bottom{max-width:1180px;margin:0 auto;padding:22px 24px 34px;border-top:1px solid #2c2c2a;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-size:14px;color:#77736a}
+    #to-top{position:fixed;right:22px;bottom:22px;z-index:50;width:48px;height:48px;border-radius:50%;border:1px solid var(--hairline);background:rgba(250,249,245,.94);color:var(--ink);font-size:19px;cursor:pointer;box-shadow:0 14px 32px rgba(20,20,19,.16);opacity:0;pointer-events:none;transform:translateY(14px);transition:all .3s ease}
+    #to-top.show{opacity:1;pointer-events:auto;transform:none}
+    #to-top:hover{background:var(--ink);color:#fff}
+
+    @media (max-width:960px){
+      .grid{grid-template-columns:1fr 1fr}
+      .flagships,.lang-panel{grid-template-columns:1fr}
+      .stage-grid{grid-template-columns:1fr}
+      .footer-inner{grid-template-columns:1fr 1fr}
+      .principle{grid-template-columns:56px 1fr}
+      .principle p{grid-column:2}
+      .search{margin-left:0}
     }
-    @media (max-width: 640px) {
-      .nav-links { display: none; }
-      .nav .btn { margin-left: auto; }
-      .hero { padding-top: 64px; }
-      .grid { grid-template-columns: 1fr; }
-      .card.featured { grid-column: span 1; }
-      .stats { grid-template-columns: 1fr 1fr; }
-      .stat:nth-child(3) { border-left: none; }
-      .stat:nth-child(n+3) { border-top: 1px solid var(--hairline); }
-      .footer-inner { grid-template-columns: 1fr; }
+    @media (max-width:640px){
+      .nav-links{display:none}.nav .btn{margin-left:auto}
+      .hero{padding-top:66px}
+      .grid{grid-template-columns:1fr}
+      .stats{grid-template-columns:1fr 1fr}
+      .stat:nth-child(3){border-left:none}
+      .stat:nth-child(n+3){border-top:1px solid var(--hairline)}
+      .footer-inner{grid-template-columns:1fr}
+      .chip-a{left:2px}.chip-b{right:2px}.chip-c{display:none}
+      .search,.search input{width:100%}
+    }
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+      .reveal{opacity:1;transform:none}
     }
   </style>
 </head>
 <body>
+  <div id="progress" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div>
+    <div class="grain"></div>
+  </div>
 
   <nav class="nav" aria-label="主导航">
     <div class="nav-inner">
       <a class="brand" href="/">
-        <svg class="brand-mark" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <svg width="27" height="27" viewBox="0 0 26 26" fill="none" aria-hidden="true">
           <circle cx="13" cy="13" r="3.2" fill="#c96442"/>
           <circle cx="13" cy="3.4" r="2.1" fill="#141413"/>
           <circle cx="22.2" cy="18.6" r="2.1" fill="#141413"/>
@@ -446,288 +265,453 @@
         wangzi5151
       </a>
       <div class="nav-links">
-        <a href="#projects">项目</a>
+        <a href="#flagship">旗舰</a>
+        <a href="#projects">全部项目</a>
+        <a href="#story">语言与历程</a>
         <a href="#principles">原则</a>
-        <a href="#guide">指南</a>
-        <a href="https://github.com/wangzi5151?tab=repositories" rel="noopener">全部仓库</a>
       </div>
       <a class="btn btn-dark" href="https://github.com/wangzi5151" rel="noopener">GitHub</a>
     </div>
   </nav>
 
   <main class="wrap">
-
     <header class="hero">
-      <span class="eyebrow">Open Source · Local First</span>
-      <h1>让旧设备，<br>重新开始<em>思考</em>。</h1>
+      <span class="eyebrow">Open Source · Local First · 26 Projects</span>
+      <h1>让旧设备，<br>重新开始<span class="shine">思考</span>。</h1>
       <p class="lede">
         我是 wangzi5151，做本地优先、零依赖、离线可用的开源工具。
-        手机、旧笔记本、树莓派连成一张个人 AI 网格，模型跑在自己手里，
-        数据留在自己设备上。
+        从个人 AI 网格、安卓本地大模型，到网络诊断、安全加密和中文 GitHub 指南——
+        26 个项目，同一个信念：工具应该属于使用它的人。
       </p>
       <div class="hero-actions">
-        <a class="btn btn-dark" href="https://github.com/wangzi5151/mesh" rel="noopener">查看 mesh</a>
-        <a class="btn btn-ghost" href="#projects">浏览代表作</a>
+        <a class="btn btn-dark" href="#flagship">看旗舰项目</a>
+        <a class="btn btn-ghost" href="#projects">浏览全部 26 个项目</a>
       </div>
 
-      <div class="stage" aria-label="mesh 个人 AI 网格示意">
-        <div class="stage-head">
-          <span class="stage-title">mesh — 个人 AI 网格</span>
-          <span class="stage-sub">零第三方依赖 · 已发布到 PyPI · v0.5.4</span>
-        </div>
-        <div class="stage-grid">
-          <svg class="mesh-art" viewBox="0 0 520 320" fill="none" role="img" aria-label="手机、旧笔记本与树莓派连成一张网，共同执行任务">
-            <path d="M260 160 L110 70 M260 160 L410 70 M260 160 L110 255 M260 160 L410 255 M110 70 L410 70 M110 255 L410 255" stroke="#4a4842" stroke-width="1.5" stroke-dasharray="5 6"/>
-            <circle cx="260" cy="160" r="34" fill="#262624" stroke="#d97757" stroke-width="2"/>
-            <text x="260" y="155" text-anchor="middle" fill="#faf9f5" font-size="16" font-family="Georgia, serif">mesh</text>
-            <text x="260" y="176" text-anchor="middle" fill="#a8a49a" font-size="11">DAG 调度</text>
-            <g font-size="13" fill="#e8e6dc" text-anchor="middle">
-              <rect x="52" y="34" width="116" height="72" rx="14" fill="#1f1e1d" stroke="#383733"/>
-              <text x="110" y="66">手机</text>
-              <text x="110" y="88" fill="#8e8b82" font-size="11">agent 节点</text>
-              <rect x="352" y="34" width="116" height="72" rx="14" fill="#1f1e1d" stroke="#383733"/>
-              <text x="410" y="66">旧笔记本</text>
-              <text x="410" y="88" fill="#8e8b82" font-size="11">agent 节点</text>
-              <rect x="52" y="219" width="116" height="72" rx="14" fill="#1f1e1d" stroke="#383733"/>
-              <text x="110" y="251">树莓派</text>
-              <text x="110" y="273" fill="#8e8b82" font-size="11">agent 节点</text>
-              <rect x="352" y="219" width="116" height="72" rx="14" fill="#1f1e1d" stroke="#383733"/>
-              <text x="410" y="251">台式机</text>
-              <text x="410" y="273" fill="#8e8b82" font-size="11">agent 节点</text>
-            </g>
-            <circle cx="185" cy="115" r="4" fill="#d97757"/>
-            <circle cx="335" cy="115" r="4" fill="#d97757"/>
-            <circle cx="185" cy="208" r="4" fill="#d97757"/>
-            <circle cx="335" cy="208" r="4" fill="#d97757"/>
-          </svg>
-          <div>
-            <div class="terminal" aria-label="安装命令">
-              <div><span class="prompt">$</span> pip install p2pmesh</div>
-              <div><span class="prompt">$</span> mesh --version</div>
-              <div class="dim">mesh 0.5.4</div>
-              <div><span class="prompt">$</span> python -c <span class="ok">"import mesh"</span></div>
-              <div class="dim"># 任务拆成 DAG，谁空谁领</div>
-              <div class="dim"># 产物按块级增量回收</div>
+      <div class="stage-wrap" id="stage-wrap">
+        <div class="stage-glow" aria-hidden="true"></div>
+        <span class="chip chip-a">DAG 调度</span>
+        <span class="chip chip-b">零第三方依赖</span>
+        <span class="chip chip-c">离线可用</span>
+        <span class="chip chip-d">pip install p2pmesh</span>
+        <div class="stage" id="stage">
+          <div class="stage-head">
+            <span class="stage-title">mesh — 个人 AI 网格</span>
+            <span class="stage-sub"><span class="live-dot"></span>PyPI 已发布 · v0.5.4 · 613 个测试</span>
+          </div>
+          <div class="stage-grid">
+            <svg class="mesh-art" viewBox="0 0 520 320" fill="none" role="img" aria-label="手机、旧笔记本、树莓派与台式机连成一张网，共同执行任务">
+              <defs>
+                <path id="p1" d="M110 70 L260 160"/><path id="p2" d="M410 70 L260 160"/>
+                <path id="p3" d="M110 255 L260 160"/><path id="p4" d="M410 255 L260 160"/>
+                <path id="p5" d="M260 160 L410 70"/><path id="p6" d="M260 160 L110 255"/>
+              </defs>
+              <g stroke="#55524a" stroke-width="1.5">
+                <path class="flow-line" d="M260 160 L110 70"/><path class="flow-line" d="M260 160 L410 70"/>
+                <path class="flow-line" d="M260 160 L110 255"/><path class="flow-line" d="M260 160 L410 255"/>
+                <path d="M110 70 L410 70" stroke="#3a3935"/><path d="M110 255 L410 255" stroke="#3a3935"/>
+              </g>
+              <circle r="4.5" fill="#d97757"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+              <circle r="4.5" fill="#d9a441"><animateMotion dur="3.1s" begin="-1s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+              <circle r="4.5" fill="#d97757"><animateMotion dur="2.9s" begin="-1.7s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+              <circle r="4.5" fill="#9bc48a"><animateMotion dur="3.4s" begin="-.6s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+              <circle r="3.6" fill="#f0c9b8"><animateMotion dur="2.2s" begin="-1.2s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
+              <circle r="3.6" fill="#f0c9b8"><animateMotion dur="2.4s" begin="-.4s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle>
+              <circle cx="260" cy="160" r="36" fill="#262624" stroke="#d97757" stroke-width="2">
+                <animate attributeName="r" values="34;38;34" dur="3.2s" repeatCount="indefinite"/>
+              </circle>
+              <text x="260" y="156" text-anchor="middle" fill="#faf9f5" font-size="17" font-family="Georgia, serif">mesh</text>
+              <text x="260" y="177" text-anchor="middle" fill="#a8a49a" font-size="11">谁空谁领</text>
+              <g font-size="13" fill="#e8e6dc" text-anchor="middle">
+                <g class="node-box"><rect x="52" y="34" width="116" height="72" rx="14" fill="#1f1e1d" stroke="#45433d"/><text x="110" y="66">手机</text><text x="110" y="88" fill="#8e8b82" font-size="11">agent 节点</text></g>
+                <g class="node-box"><rect x="352" y="34" width="116" height="72" rx="14" fill="#1f1e1d" stroke="#45433d"/><text x="410" y="66">旧笔记本</text><text x="410" y="88" fill="#8e8b82" font-size="11">agent 节点</text></g>
+                <g class="node-box"><rect x="52" y="219" width="116" height="72" rx="14" fill="#1f1e1d" stroke="#45433d"/><text x="110" y="251">树莓派</text><text x="110" y="273" fill="#8e8b82" font-size="11">agent 节点</text></g>
+                <g class="node-box"><rect x="352" y="219" width="116" height="72" rx="14" fill="#1f1e1d" stroke="#45433d"/><text x="410" y="251">台式机</text><text x="410" y="273" fill="#8e8b82" font-size="11">agent 节点</text></g>
+              </g>
+            </svg>
+            <div>
+              <div class="terminal" id="terminal" aria-label="mesh 安装演示"></div>
+              <p class="stage-note">
+                大任务拆成 DAG 分发到各节点，产物用块级增量同步，节点离线一晚也能自动补送。
+                一行安装，<code>import mesh</code> 还是那个 mesh。
+              </p>
             </div>
-            <p class="stage-note">
-              一个大任务拆开分发到各节点，产物用块级增量同步，
-              节点离线一晚也能自动补送。装好就能用，<code>import mesh</code> 还是那个 mesh。
-            </p>
           </div>
         </div>
       </div>
 
-      <div class="stats" aria-label="项目数据">
-        <div class="stat"><div class="stat-num">20+</div><div class="stat-label">开源项目</div></div>
-        <div class="stat"><div class="stat-num">613</div><div class="stat-label">mesh 自动化测试</div></div>
-        <div class="stat"><div class="stat-num">111</div><div class="stat-label">GitHub 指南教程</div></div>
-        <div class="stat"><div class="stat-num">0</div><div class="stat-label">第三方依赖（mesh）</div></div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marquee-track"></div>
+      </div>
+
+      <div class="stats reveal" aria-label="项目数据">
+        <div class="stat"><div class="stat-num"><span data-count="26">0</span></div><div class="stat-label">开源项目作品</div></div>
+        <div class="stat"><div class="stat-num"><span data-count="613">0</span></div><div class="stat-label">mesh 自动化测试</div></div>
+        <div class="stat"><div class="stat-num"><span data-count="111">0</span></div><div class="stat-label">GitHub 指南教程</div></div>
+        <div class="stat"><div class="stat-num"><span data-count="9">0</span><i> 种</i></div><div class="stat-label">编程语言</div></div>
       </div>
     </header>
 
-    <section id="projects">
-      <div class="section-head">
-        <div class="kicker">Featured Work</div>
-        <h2>工具应该安静、可靠，<br>并且属于你。</h2>
-        <p>没有广告，没有遥测，不把数据送到别人的服务器。下面这几个，是我一直在推进的主线。</p>
+    <section id="flagship">
+      <div class="section-head reveal">
+        <div class="kicker">Flagship</div>
+        <h2>两个旗舰，<br>一条主线。</h2>
+        <p>一个让设备自己组网干活，一个把 GitHub 讲给中文开发者听。它们是我投入最多、也最能代表我的两个项目。</p>
       </div>
-
-      <div class="grid">
-        <article class="card featured">
-          <div class="card-top">
-            <span class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="2.6" fill="currentColor"/><circle cx="12" cy="3.6" r="1.8" fill="currentColor"/><circle cx="19.4" cy="16.8" r="1.8" fill="currentColor"/><circle cx="4.6" cy="16.8" r="1.8" fill="currentColor"/><path d="M12 5.6v3.4M17.8 15.6l-3.2-1.7M6.2 15.6l3.2-1.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </span>
-            <span class="card-lang">Python · PyPI</span>
-          </div>
-          <h3>mesh</h3>
-          <p>
-            个人 AI 网格：把手机、旧笔记本、树莓派的 AI agent 连成一张网，
-            一个大任务拆成 DAG 谁空谁领，产物按块级增量回收并自动分发到各机器。
-            0.5.4 加入流式差分，大文件不再被 64MB 上限卡住；令牌带过期时间，远程接口有限流。
-          </p>
-          <a class="card-link" href="https://github.com/wangzi5151/mesh" rel="noopener">在 GitHub 查看</a>
+      <div class="flagships">
+        <article class="flagship reveal">
+          <div class="tagline">Python · PyPI · v0.5.4</div>
+          <h3>mesh<br>个人 AI 网格</h3>
+          <p>手机、旧笔记本、树莓派的 AI agent 连成一张网：任务拆成 DAG 谁空谁领，产物按块级增量回收并自动分发。流式差分突破大文件上限，令牌带过期，远程接口有限流，隔夜节点自动补送。</p>
+          <div class="pill-row"><span class="pill">零第三方依赖</span><span class="pill">613 个测试</span><span class="pill">pip install p2pmesh</span></div>
+          <a class="btn btn-dark" href="https://github.com/wangzi5151/mesh" rel="noopener">查看 mesh</a>
         </article>
-
-        <article class="card">
-          <div class="card-top">
-            <span class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.7A1.7 1.7 0 0 0 5 19.7Z" stroke="currentColor" stroke-width="1.6"/><path d="M5 19.5A1.5 1.5 0 0 1 6.5 18H19v3H6.5A1.5 1.5 0 0 1 5 19.5Z" stroke="currentColor" stroke-width="1.6"/></svg>
-            </span>
-            <span class="card-lang">Guide · 双语</span>
-          </div>
-          <h3>GitHub 完全指南</h3>
-          <p>面向中文开发者的 GitHub 完全指南：从 Git 入门，到 Actions、AI、DevOps、开源协作，111 篇教程与实战练习。</p>
-          <a class="card-link" href="https://github.com/wangzi5151/github-complete-guide" rel="noopener">开始阅读</a>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <span class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="7" y="2.8" width="10" height="18.4" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M10.6 18.6h2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </span>
-            <span class="card-lang">Kotlin · Android</span>
-          </div>
-          <h3>flash-llama</h3>
-          <p>极速 GGUF：安卓本地大模型运行器，llama.cpp 原生 CPU 推理，流式输出。不用联网，模型就在手机里跑。</p>
-          <a class="card-link" href="https://github.com/wangzi5151/flash-llama" rel="noopener">在 GitHub 查看</a>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <span class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="7.4" stroke="currentColor" stroke-width="1.6"/><path d="M12 9.4V13l2.6 1.8M9.4 3.2h5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </span>
-            <span class="card-lang">Flutter · Dart</span>
-          </div>
-          <h3>zenfocus</h3>
-          <p>开源、无广告、离线优先的跨平台专注计时器，有现成 APK。安安静静地帮你把一段时间用好。</p>
-          <a class="card-link" href="https://github.com/wangzi5151/zenfocus" rel="noopener">在 GitHub 查看</a>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <span class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 15.5 7.5 9l3.4 4.4L15.4 6 21 15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 19.4h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </span>
-            <span class="card-lang">Go · 网络诊断</span>
-          </div>
-          <h3>nethole-tester</h3>
-          <p>抓住「网没断但就是卡」的瞬间：检测丢包、延迟尖峰与 TCP 黑洞，保存证据，生成能发给运营商的报告。零遥测。</p>
-          <a class="card-link" href="https://github.com/wangzi5151/nethole-tester" rel="noopener">在 GitHub 查看</a>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <span class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="m5 7 5 5-5 5M12.5 17.5H20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <span class="card-lang">Go · MCP</span>
-          </div>
-          <h3>mcpscope</h3>
-          <p>终端里的 MCP 服务器调试器，像 Postman 之于 MCP：浏览和调用 tools、resources、prompts，单个静态二进制，SSH 里也能用。</p>
-          <a class="card-link" href="https://github.com/wangzi5151/mcpscope" rel="noopener">在 GitHub 查看</a>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <span class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3.4" y="5" width="17.2" height="14" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M3.4 9.4h17.2" stroke="currentColor" stroke-width="1.6"/></svg>
-            </span>
-            <span class="card-lang">更多项目</span>
-          </div>
-          <h3>还有这些</h3>
-          <p>滚动密钥加密的 keyroll、手机与 Linux 互联的 linux-file-bridge，以及安卓工具、网络工具和日常小应用。</p>
-          <a class="card-link" href="https://github.com/wangzi5151?tab=repositories" rel="noopener">浏览全部仓库</a>
+        <article class="flagship dark reveal" data-delay="1">
+          <div class="tagline">Guide · 中英双语 · ★4 ⑂5</div>
+          <h3>GitHub<br>完全指南</h3>
+          <p>从注册账号、第一次提交，到 Actions 自动化、AI 协作、DevOps 与开源维护。111 篇教程、39 个实战练习，每篇都能照着动手，是全站被用得最多的仓库。</p>
+          <div class="pill-row"><span class="pill">111 篇教程</span><span class="pill">39 个练习</span><span class="pill">W1–W30 进阶专题</span></div>
+          <a class="btn btn-clay" href="https://github.com/wangzi5151/github-complete-guide" rel="noopener">阅读指南</a>
         </article>
       </div>
     </section>
 
+    <section id="projects">
+      <div class="section-head reveal">
+        <div class="kicker">All Projects</div>
+        <h2>全部 26 个项目，<br>一次看完。</h2>
+        <p>按方向筛选，或者直接搜索名字。每一个都开源、非商业，大多数离线可用。</p>
+      </div>
+
+      <div class="toolbar reveal" role="group" aria-label="项目分类筛选">
+        <button class="filter-btn active" data-filter="all" type="button">全部</button>
+        <button class="filter-btn" data-filter="ai" type="button">AI 与本地智能</button>
+        <button class="filter-btn" data-filter="dev" type="button">开发者工具</button>
+        <button class="filter-btn" data-filter="android" type="button">安卓应用</button>
+        <button class="filter-btn" data-filter="security" type="button">安全与本地数据</button>
+        <button class="filter-btn" data-filter="system" type="button">系统与游戏实验</button>
+        <label class="search"><input id="search" type="search" placeholder="搜索项目…" aria-label="搜索项目"></label>
+      </div>
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+
+      <div class="grid" id="project-grid"></div>
+      <div class="empty" id="empty">没有找到匹配的项目，换个关键词试试。</div>
+    </section>
+
+    <section id="story">
+      <div class="section-head reveal">
+        <div class="kicker">Languages &amp; Journey</div>
+        <h2>用什么写，<br>走到哪一步。</h2>
+        <p>Go 写工具、Kotlin 与 Java 写安卓、Python 做网格与智能。语言不重要，重要的是每个项目都真正能跑。</p>
+      </div>
+      <div class="lang-panel">
+        <div class="panel reveal">
+          <h3>语言分布</h3>
+          <div id="lang-bars"></div>
+        </div>
+        <div class="panel reveal" data-delay="1">
+          <h3>最近的里程碑</h3>
+          <div class="timeline">
+            <div class="t-item"><div class="t-date">2026-12-12</div><h4>mesh 0.5.4 发布 · 个人网站上线</h4><p>流式差分版 mesh 登上 PyPI，这个网站也在同一天开通。</p></div>
+            <div class="t-item"><div class="t-date">2026-12-11</div><h4>六个仓库同日完善合并</h4><p>指南、keyroll、zenfocus、sour-quotes、geekbox 与 mesh 0.5.4 全部合并，CI 全绿。</p></div>
+            <div class="t-item"><div class="t-date">2026-12-06</div><h4>mesh 0.5.3 登上 PyPI</h4><p><code>pip install p2pmesh</code>，版本号显示问题一并修复验证。</p></div>
+            <div class="t-item"><div class="t-date">2026-11-22</div><h4>第一梯队五仓完善</h4><p>mesh、linux-file-bridge、flash-llama、mcpscope、nethole-tester 五个 PR 全部合并。</p></div>
+            <div class="t-item"><div class="t-date">2026-11-21</div><h4>主页大扫除</h4><p>逐个审查全部仓库，归档不再维护的，留下真正的主线。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="principles">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div class="kicker">Principles</div>
         <h2>做东西的四条原则</h2>
         <p>这几条贯穿我大部分项目，也是我判断一个工具值不值得做的标准。</p>
       </div>
       <div class="principles">
-        <div class="principle">
-          <span class="principle-num">01</span>
-          <h3>本地优先</h3>
-          <p>数据先留在自己设备上。能离线跑就不依赖云端，断网也不该变砖。</p>
-        </div>
-        <div class="principle">
-          <span class="principle-num">02</span>
-          <h3>零依赖</h3>
-          <p>能用标准库解决就不引入第三方包。装得上、跑得久，也少出供应链问题。</p>
-        </div>
-        <div class="principle">
-          <span class="principle-num">03</span>
-          <h3>旧设备再利用</h3>
-          <p>旧手机、旧笔记本、树莓派都是算力。连起来，就是一张属于自己的网。</p>
-        </div>
-        <div class="principle">
-          <span class="principle-num">04</span>
-          <h3>无广告、无遥测</h3>
-          <p>工具就是工具。不偷偷上报，不塞广告，代码公开，任何人都能查。</p>
-        </div>
+        <div class="principle reveal"><span class="principle-num">01</span><h3>本地优先</h3><p>数据先留在自己设备上。能离线跑就不依赖云端，断网也不该变砖。</p></div>
+        <div class="principle reveal"><span class="principle-num">02</span><h3>零依赖</h3><p>能用标准库解决就不引入第三方包。装得上、跑得久，也少出供应链问题。</p></div>
+        <div class="principle reveal"><span class="principle-num">03</span><h3>旧设备再利用</h3><p>旧手机、旧笔记本、树莓派都是算力。连起来，就是一张属于自己的网。</p></div>
+        <div class="principle reveal"><span class="principle-num">04</span><h3>无广告、无遥测</h3><p>工具就是工具。不偷偷上报，不塞广告，代码公开，任何人都能查。</p></div>
       </div>
     </section>
 
-    <div class="band" id="guide">
-      <div>
-        <div class="kicker">GitHub Complete Guide</div>
-        <h2>把 GitHub 讲清楚，<br>给中文开发者。</h2>
-        <p>
-          从注册账号、第一次提交，到 Actions 自动化、AI 协作与开源维护——
-          111 篇教程，中英文双语，每篇都能照着动手。这是我被用得最多的一个仓库。
-        </p>
-        <a class="btn btn-clay" href="https://github.com/wangzi5151/github-complete-guide" rel="noopener">阅读指南</a>
-      </div>
-      <div class="book" aria-label="指南目录节选">
-        <div class="book-title">GitHub 完全指南</div>
-        <div class="book-meta">111 篇教程 · 中英双语 · 持续更新</div>
-        <ul>
-          <li><span>入门：注册、仓库与第一次提交</span><span>00–09</span></li>
-          <li><span>实战练习：从建站到自动化验收</span><span>练习 1–39</span></li>
-          <li><span>分支策略与协作工作流</span><span>24</span></li>
-          <li><span>进阶专题总览与阅读路线</span><span>W1–W30</span></li>
-          <li><span>许可证、排错与常见问题</span><span>X 系列</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="cta">
+    <div class="cta reveal">
       <h2>代码都在 GitHub，<br>欢迎来看看。</h2>
-      <p>所有项目开源、非商业。觉得有用就给个 star，遇到问题就开 issue，我都会看。</p>
-      <div class="hero-actions">
+      <p>26 个项目全部开源、非商业。觉得有用就给个 star，遇到问题就开 issue，我都会看。</p>
+      <div class="hero-actions" style="animation:none;margin-top:0">
         <a class="btn btn-light" href="https://github.com/wangzi5151" rel="noopener">访问 GitHub 主页</a>
         <a class="btn btn-clay" href="https://github.com/wangzi5151/mesh" rel="noopener">从 mesh 开始</a>
       </div>
     </div>
-
   </main>
 
   <footer>
     <div class="footer-inner">
       <div>
         <div class="footer-brand">wangzi5151</div>
-        <p style="margin:0; font-size:15px; max-width:300px;">
-          本地优先、零依赖、离线可用的开源工具。让旧设备重新开始思考。
-        </p>
+        <p style="margin:0;font-size:15px;max-width:310px">本地优先、零依赖、离线可用的开源工具。让旧设备重新开始思考。</p>
       </div>
-      <div>
-        <h4>项目</h4>
-        <ul>
-          <li><a href="https://github.com/wangzi5151/mesh" rel="noopener">mesh</a></li>
-          <li><a href="https://github.com/wangzi5151/flash-llama" rel="noopener">flash-llama</a></li>
-          <li><a href="https://github.com/wangzi5151/zenfocus" rel="noopener">zenfocus</a></li>
-          <li><a href="https://github.com/wangzi5151/mcpscope" rel="noopener">mcpscope</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>阅读</h4>
-        <ul>
-          <li><a href="https://github.com/wangzi5151/github-complete-guide" rel="noopener">GitHub 完全指南</a></li>
-          <li><a href="https://github.com/wangzi5151/nethole-tester" rel="noopener">nethole-tester</a></li>
-          <li><a href="https://github.com/wangzi5151/keyroll" rel="noopener">keyroll</a></li>
-          <li><a href="https://github.com/wangzi5151/linux-file-bridge" rel="noopener">linux-file-bridge</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>本站</h4>
-        <ul>
-          <li><a href="#projects">代表作</a></li>
-          <li><a href="#principles">原则</a></li>
-          <li><a href="#guide">指南</a></li>
-          <li><a href="https://github.com/wangzi5151/wangzi5151.github.io" rel="noopener">本站源码</a></li>
-        </ul>
-      </div>
+      <div><h4>旗舰</h4><ul>
+        <li><a href="https://github.com/wangzi5151/mesh" rel="noopener">mesh</a></li>
+        <li><a href="https://github.com/wangzi5151/github-complete-guide" rel="noopener">GitHub 完全指南</a></li>
+        <li><a href="https://github.com/wangzi5151/flash-llama" rel="noopener">flash-llama</a></li>
+        <li><a href="https://github.com/wangzi5151/zenfocus" rel="noopener">zenfocus</a></li>
+      </ul></div>
+      <div><h4>工具</h4><ul>
+        <li><a href="https://github.com/wangzi5151/mcpscope" rel="noopener">mcpscope</a></li>
+        <li><a href="https://github.com/wangzi5151/nethole-tester" rel="noopener">nethole-tester</a></li>
+        <li><a href="https://github.com/wangzi5151/keyroll" rel="noopener">keyroll</a></li>
+        <li><a href="https://github.com/wangzi5151/tunmap" rel="noopener">tunmap</a></li>
+      </ul></div>
+      <div><h4>本站</h4><ul>
+        <li><a href="#flagship">旗舰项目</a></li>
+        <li><a href="#projects">全部项目</a></li>
+        <li><a href="#principles">原则</a></li>
+        <li><a href="https://github.com/wangzi5151/wangzi5151.github.io" rel="noopener">本站源码</a></li>
+      </ul></div>
     </div>
     <div class="footer-bottom">
       <span>© wangzi5151 · 个人非商业开源项目</span>
-      <span>纯静态页面，零外部依赖</span>
+      <span>纯静态页面 · 零外部依赖 · 动画在本机运行</span>
     </div>
   </footer>
 
+  <button id="to-top" type="button" aria-label="回到顶部">↑</button>
+
+  <script>
+    "use strict";
+    var PROJECTS = [
+      /* AI 与本地智能 */
+      {name:"mesh", cat:"ai", lang:"Python", meta:"PyPI · v0.5.4", desc:"个人 AI 网格：手机、旧笔记本、树莓派的 agent 连成一张网，任务拆成 DAG 谁空谁领，产物块级增量回收。零第三方依赖。"},
+      {name:"flash-llama", cat:"ai", lang:"Kotlin", meta:"Android · 本地 LLM", desc:"极速 GGUF 安卓本地大模型运行器：llama.cpp 原生 CPU 推理、流式输出，不用联网模型就在手机里跑。"},
+      {name:"linux-file-bridge", cat:"ai", lang:"Python", meta:"MCP · 跨环境", desc:"手机与 Ubuntu Linux 的安全文件桥：多环境网关加 MCP 服务器，让手机端 agent 跨 Ubuntu、proot、Termux 访问项目。"},
+      {name:"promptforge", cat:"ai", lang:"Python", meta:"本地优先 · 零依赖", desc:"提示词工程工作台：管理、版本化、测试并发布你的 AI prompts。本地优先，永久免费。"},
+      {name:"mcpscope", cat:"ai", lang:"Go", meta:"MCP · 终端调试", desc:"终端里的 MCP 服务器调试器，像 Postman 之于 MCP：浏览调用 tools、resources、prompts，单个静态二进制。"},
+      /* 开发者工具 */
+      {name:"github-complete-guide", cat:"dev", lang:"HTML", meta:"★4 ⑂5 · 双语", desc:"面向中文开发者的 GitHub 完全指南：111 篇教程、39 个练习，从入门到 Actions、AI、DevOps 与开源协作。"},
+      {name:"hubtop", cat:"dev", lang:"Go", meta:"终端仪表盘", desc:"GitHub 版 htop：终端里看仓库 CI 状态、issues、PR 与 releases，一屏尽览。"},
+      {name:"spec-guardian", cat:"dev", lang:"Go", meta:"仓库健康审计", desc:"开源仓库健康审计器——不是代码 linter，而是审元数据、文档、构建可复现性与发布卫生。"},
+      {name:"tunmap", cat:"dev", lang:"Go", meta:"内网穿透", desc:"内网工具映射器：填一个端口，点启动，拿到公网地址。面向普通用户简化的 ngrok / frp 替代。"},
+      {name:"nethole-tester", cat:"dev", lang:"Go", meta:"网络诊断 · 零遥测", desc:"抓住「网没断但就是卡」的瞬间：检测丢包、延迟尖峰与 TCP 黑洞，生成能发给运营商的证据报告。"},
+      {name:"autohostswitch", cat:"dev", lang:"Go", meta:"纯本地 · 单文件", desc:"跨平台 hosts 管理切换工具：纯本地、零网络、单文件，一键快照、一键切换、一键还原。"},
+      {name:"Portable-Sandboxer", cat:"dev", lang:"Go", meta:"Win / macOS / Linux", desc:"免安装的临时隔离会话：给任何程序一个用完即弃的隔离环境，不是虚拟机，也不是 Docker。"},
+      {name:"liteprocguard", cat:"dev", lang:"Rust", meta:"跨平台 · 无遥测", desc:"纯本地进程资源节流守护：CPU 上限、内存硬阈值、自动降权与超限策略，树莓派与 Termux 也能跑。"},
+      /* 安卓应用 */
+      {name:"zenfocus", cat:"android", lang:"Dart", meta:"★2 · Flutter", desc:"开源、无广告、离线优先的跨平台专注计时器，有现成 APK。安安静静帮你把一段时间用好。"},
+      {name:"geekbox", cat:"android", lang:"Kotlin", meta:"★1 · Compose", desc:"安卓极客工具箱：设备、应用、媒体、开发、网络、系统六大模块加 AI 专区，原生 Kotlin + Jetpack Compose。"},
+      {name:"sour-quotes", cat:"android", lang:"JavaScript", meta:"★2 · 完全离线", desc:"每日毒鸡汤：374 条原创扎心语录，每日打卡、分享卡片、TTS 朗读、9 套主题，完全离线。"},
+      {name:"flashcard-master", cat:"android", lang:"HTML", meta:"★1 · SM-2 算法", desc:"间隔重复记忆学习工具：SM-2 算法、零依赖纯前端，也有安卓 APK。"},
+      {name:"today-in-history", cat:"android", lang:"Kotlin", meta:"离线 3 万余条", desc:"历史上的今天：任意日期浏览与收藏，本地优先加联网增量更新，离线内置 3 万余条兜底数据。"},
+      {name:"lumocast", cat:"android", lang:"Kotlin", meta:"⑂1 · 局域网投屏", desc:"把安卓手机屏幕实时投到同局域网的安卓、iPhone、Windows、Linux，音画同步，延迟低于 90ms。"},
+      {name:"btc-sim", cat:"android", lang:"Java", meta:"模拟交易 · 娱乐向", desc:"币界模拟：虚拟加密货币交易 App，实时行情 K 线与盘口，市价、限价、止盈止损与强平模拟。原生 Java。"},
+      /* 安全与本地数据 */
+      {name:"keyroll", cat:"security", lang:"Java", meta:"Android · 加密", desc:"实时滚动密钥加密工具：安卓上的滚动密钥文件保险箱，v1.0 已发布并持续加固。"},
+      {name:"luanyu-cipher", cat:"security", lang:"Java", meta:"★1 · 约 30KB", desc:"乱语加密器：密钥加原文变成谁也看不懂的乱语。PBKDF2 六十万次加 AES-256-GCM，零权限 APK。"},
+      {name:"clipvault-local", cat:"security", lang:"Go", meta:"Tauri 2 · 零网络", desc:"纯本地剪贴板历史保险箱：复制即保存，快捷键快速找回，数据百分之百留在本机，零账号零广告。"},
+      {name:"ripple", cat:"security", lang:"JavaScript", meta:"离线优先 · PWA", desc:"离线优先的协作看板：没有账号系统，每台设备保存完整操作日志，服务器只做中继不判冲突。"},
+      /* 系统与游戏实验 */
+      {name:"wanglinux", cat:"system", lang:"Shell", meta:"Debian 12 衍生", desc:"WangLinux 1.0 (Aurora)：Debian 12 衍生系统，自有签名 apt 仓库、软件包、元包与内核 ISO 构建套件。"},
+      {name:"myminiword", cat:"system", lang:"Java", meta:"OpenGL ES", desc:"沙盒世界 ShaHe：安卓体素沙盒游戏，Java 加 OpenGL ES，从零搭一个能走能挖的世界。"}
+    ];
+    var LANGS = [
+      ["Go",8],["Kotlin",4],["Java",4],["Python",3],["HTML",2],
+      ["JavaScript",2],["Dart",1],["Rust",1],["Shell",1]
+    ];
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---- render project cards ---- */
+    var grid = document.getElementById("project-grid");
+    var empty = document.getElementById("empty");
+    var countEl = document.getElementById("result-count");
+    PROJECTS.forEach(function(p, i){
+      var card = document.createElement("article");
+      card.className = "card reveal";
+      card.dataset.cat = p.cat;
+      card.dataset.search = (p.name + " " + p.lang + " " + p.desc).toLowerCase();
+      card.style.transitionDelay = ((i % 3) * 0.08) + "s";
+      card.innerHTML =
+        '<div class="card-top"><span class="card-icon" aria-hidden="true">' +
+          p.name.replace(/[^A-Za-z]/g,"").charAt(0).toUpperCase() +
+        '</span><span class="card-meta">' + p.lang + "<br>" + p.meta + "</span></div>" +
+        "<h3>" + p.name + "</h3><p>" + p.desc + "</p>" +
+        '<a class="card-link" rel="noopener" href="https://github.com/wangzi5151/' + p.name + '">在 GitHub 查看</a>';
+      grid.appendChild(card);
+    });
+
+    /* ---- marquee ---- */
+    var track = document.getElementById("marquee-track");
+    var names = PROJECTS.map(function(p){ return "<span>" + p.name + " <b>✦</b></span>"; }).join("");
+    track.innerHTML = names + names;
+
+    /* ---- language bars ---- */
+    var bars = document.getElementById("lang-bars");
+    var max = LANGS[0][1];
+    LANGS.forEach(function(pair){
+      var row = document.createElement("div");
+      row.className = "lang-row";
+      row.innerHTML = '<span class="lang-name">' + pair[0] + '</span>' +
+        '<span class="bar"><i data-w="' + Math.round(pair[1] / max * 100) + '"></i></span>' +
+        '<span class="lang-num">' + pair[1] + "</span>";
+      bars.appendChild(row);
+    });
+
+    /* ---- filtering + search ---- */
+    var activeFilter = "all";
+    var query = "";
+    function applyFilter(animate){
+      var shown = 0;
+      Array.prototype.forEach.call(grid.children, function(card){
+        var ok = (activeFilter === "all" || card.dataset.cat === activeFilter) &&
+                 (!query || card.dataset.search.indexOf(query) !== -1);
+        card.classList.toggle("hide", !ok);
+        if (ok) {
+          shown++;
+          card.classList.add("in");
+          if (animate && !reduced) {
+            card.classList.remove("pop");
+            void card.offsetWidth;
+            card.style.animationDelay = (Math.min(shown, 12) * 0.045) + "s";
+            card.classList.add("pop");
+          }
+        }
+      });
+      empty.classList.toggle("show", shown === 0);
+      countEl.textContent = "显示 " + shown + " / " + PROJECTS.length + " 个项目";
+    }
+    document.querySelectorAll(".filter-btn").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        document.querySelectorAll(".filter-btn").forEach(function(b){ b.classList.remove("active"); });
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        applyFilter(true);
+      });
+    });
+    document.getElementById("search").addEventListener("input", function(e){
+      query = e.target.value.trim().toLowerCase();
+      applyFilter(false);
+    });
+    applyFilter(false);
+
+    /* ---- scroll reveal + counters + bars ---- */
+    function countUp(el){
+      var target = parseInt(el.dataset.count, 10);
+      if (reduced) { el.textContent = target; return; }
+      var start = null, dur = 1500;
+      function step(ts){
+        if (!start) start = ts;
+        var t = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(target * eased);
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in");
+        setTimeout(function(){ entry.target.style.transitionDelay = "0s"; }, 950);
+        entry.target.querySelectorAll("[data-count]").forEach(countUp);
+        entry.target.querySelectorAll(".bar i").forEach(function(bar){
+          bar.style.width = bar.dataset.w + "%";
+        });
+        io.unobserve(entry.target);
+      });
+    }, {threshold: 0.14});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+    /* ---- terminal typing ---- */
+    var lines = [
+      {html:'<span class="prompt">$</span> pip install p2pmesh', type:"pip install p2pmesh"},
+      {html:'<span class="dim">Successfully installed p2pmesh-0.5.4</span>'},
+      {html:'<span class="prompt">$</span> mesh --version', type:"mesh --version"},
+      {html:'<span class="dim">mesh 0.5.4</span>'},
+      {html:'<span class="prompt">$</span> python -c <span class="ok">"import mesh"</span>', type:'python -c "import mesh"'},
+      {html:'<span class="dim"># 任务拆成 DAG，谁空谁领 · 产物增量回收</span>'}
+    ];
+    var term = document.getElementById("terminal");
+    function renderTerm(done, partial){
+      var out = done.map(function(l){ return "<div>" + l.html + "</div>"; }).join("");
+      if (partial !== null) {
+        out += '<div><span class="prompt">$</span> ' + partial + '<span class="cursor"></span></div>';
+      } else {
+        out += '<div><span class="prompt">$</span> <span class="cursor"></span></div>';
+      }
+      term.innerHTML = out;
+    }
+    if (reduced) {
+      renderTerm(lines, null);
+    } else {
+      var li = 0, done = [];
+      (function nextLine(){
+        if (li >= lines.length) {
+          setTimeout(function(){ li = 0; done = []; nextLine(); }, 5200);
+          return;
+        }
+        var line = lines[li];
+        if (!line.type) {
+          done.push(line); li++; renderTerm(done, null);
+          setTimeout(nextLine, 520);
+          return;
+        }
+        var ci = 0;
+        (function typeChar(){
+          ci++;
+          renderTerm(done, line.type.slice(0, ci));
+          if (ci < line.type.length) {
+            setTimeout(typeChar, 34 + Math.random() * 46);
+          } else {
+            done.push(line); li++;
+            setTimeout(nextLine, 380);
+          }
+        })();
+      })();
+    }
+
+    /* ---- stage tilt + card spotlight/tilt ---- */
+    if (!reduced && window.matchMedia("(pointer: fine)").matches) {
+      var stage = document.getElementById("stage");
+      var stageWrap = document.getElementById("stage-wrap");
+      stageWrap.addEventListener("pointermove", function(e){
+        var r = stage.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        stage.style.transform = "rotateY(" + (x * 5) + "deg) rotateX(" + (-y * 5) + "deg)";
+      });
+      stageWrap.addEventListener("pointerleave", function(){ stage.style.transform = ""; });
+
+      grid.addEventListener("pointermove", function(e){
+        var card = e.target.closest(".card");
+        if (!card) return;
+        var r = card.getBoundingClientRect();
+        var px = e.clientX - r.left, py = e.clientY - r.top;
+        card.style.setProperty("--mx", px + "px");
+        card.style.setProperty("--my", py + "px");
+        var rx = -((py / r.height) - 0.5) * 6;
+        var ry = ((px / r.width) - 0.5) * 6;
+        card.style.transform = "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-3px)";
+      });
+      grid.addEventListener("pointerout", function(e){
+        var card = e.target.closest(".card");
+        if (card && !card.contains(e.relatedTarget)) card.style.transform = "";
+      });
+    }
+
+    /* ---- progress + back to top ---- */
+    var progress = document.getElementById("progress");
+    var toTop = document.getElementById("to-top");
+    function onScroll(){
+      var h = document.documentElement;
+      var maxScroll = h.scrollHeight - h.clientHeight;
+      progress.style.width = (maxScroll > 0 ? (h.scrollTop / maxScroll) * 100 : 0) + "%";
+      toTop.classList.toggle("show", h.scrollTop > 700);
+    }
+    window.addEventListener("scroll", onScroll, {passive: true});
+    onScroll();
+    toTop.addEventListener("click", function(){
+      window.scrollTo({top: 0, behavior: reduced ? "auto" : "smooth"});
+    });
+  </script>
 </body>
 </html>
