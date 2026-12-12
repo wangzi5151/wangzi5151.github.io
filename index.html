@@ -364,6 +364,32 @@
       .chip-a{left:2px}.chip-b{right:2px}.chip-c{display:none}
       .search,.search input{width:100%}
     }
+    /* ---------- performance: keep the look, drop the GPU cost ---------- */
+    .orb{filter:none;will-change:auto}
+    .stage-glow{filter:blur(16px);animation-duration:14s}
+    @media (max-width:900px), (pointer:coarse){
+      .orb{animation:none;opacity:.3}
+      .orb-c,.grain{display:none}
+      .brand svg,.chip,.flow-line,.flagship::before,.cta::before,.cta::after{animation:none}
+      .stage-glow{animation:none;filter:blur(12px);opacity:.6}
+      .mesh-art circle[r="4.5"],.mesh-art circle[r="3.6"]{display:none}
+      .nav-inner{
+        -webkit-backdrop-filter:blur(12px) saturate(150%);
+        backdrop-filter:blur(12px) saturate(150%);
+      }
+      .nav-inner::after{display:none}
+      .eyebrow,.btn-ghost,.chip,.stats,.panel,.toolbar,#to-top{
+        -webkit-backdrop-filter:none;
+        backdrop-filter:none;
+      }
+      .eyebrow,.btn-ghost,.chip{background:rgba(255,255,255,.84)}
+      .stats,.panel{background:rgba(255,255,255,.8)}
+      .toolbar{background:rgba(250,249,245,.95)}
+      .marquee-track{animation-duration:55s}
+      .card{box-shadow:none}
+      .card:hover{transform:none;box-shadow:0 10px 24px rgba(20,20,19,.07)}
+      .reveal{transform:translateY(18px);transition-duration:.55s}
+    }
     @media (prefers-reduced-motion:reduce){
       *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
       .reveal{opacity:1;transform:none}
@@ -846,7 +872,12 @@
       toTop.classList.toggle("show", h.scrollTop > 700);
       nav.classList.toggle("scrolled", h.scrollTop > 24);
     }
-    window.addEventListener("scroll", onScroll, {passive: true});
+    var scrollQueued = false;
+    window.addEventListener("scroll", function(){
+      if (scrollQueued) return;
+      scrollQueued = true;
+      requestAnimationFrame(function(){ scrollQueued = false; onScroll(); });
+    }, {passive: true});
     onScroll();
     toTop.addEventListener("click", function(){
       window.scrollTo({top: 0, behavior: reduced ? "auto" : "smooth"});
