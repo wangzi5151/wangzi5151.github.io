@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>wangzi5151 — 本地优先的开源工具</title>
+  <meta name="description" content="wangzi5151 的个人开发者主页：本地优先、零依赖、离线可用的开源工具，包括 mesh 个人 AI 网格、flash-llama 安卓本地大模型、GitHub 完全指南等。">
+  <link rel="canonical" href="https://wangzi5151.github.io/">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0f14;
+      --panel: #121a22;
+      --panel-2: #16212c;
+      --text: #e8eef4;
+      --muted: #9db0c0;
+      --accent: #4ade80;
+      --accent-2: #38bdf8;
+      --border: #243444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 480px at 85% -10%, rgba(56,189,248,.16), transparent 60%),
+        radial-gradient(800px 460px at -10% 10%, rgba(74,222,128,.13), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px 64px; }
+    header { padding: 72px 0 40px; }
+    .eyebrow {
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1 { font-size: clamp(40px, 7vw, 68px); line-height: 1.08; margin: 14px 0 16px; }
+    h1 .dim { color: var(--muted); }
+    .lede { font-size: clamp(17px, 2.6vw, 21px); color: var(--muted); max-width: 760px; margin: 0; }
+    .lede strong { color: var(--text); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--panel);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #06210f; }
+    .btn:hover { text-decoration: none; border-color: var(--accent-2); }
+    section { margin-top: 52px; }
+    h2 { font-size: 26px; margin: 0 0 6px; }
+    .section-note { color: var(--muted); margin: 0 0 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .card {
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 20px; }
+    .card h3 a { color: var(--text); }
+    .card p { color: var(--muted); margin: 0 0 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 12px;
+      color: var(--accent);
+      border: 1px solid rgba(74,222,128,.35);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .principle { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; }
+    .principle h3 { margin: 0 0 6px; font-size: 17px; }
+    .principle p { color: var(--muted); margin: 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: rgba(56,189,248,.12);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: .92em;
+    }
+    .highlight {
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .highlight p { color: var(--muted); }
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">wangzi5151 · open source</div>
+      <h1>把旧设备连成网，<br><span class="dim">把工具做回本地。</span></h1>
+      <p class="lede">
+        我是 <strong>wangzi5151</strong>，做<strong>本地优先、零依赖、离线可用</strong>的开源工具：
+        手机、旧笔记本、树莓派组成的个人 AI 网格，安卓上跑的本地大模型，
+        还有面向中文开发者的 GitHub 完全指南。
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/wangzi5151" rel="noopener">GitHub 主页</a>
+        <a class="btn" href="https://github.com/wangzi5151/mesh" rel="noopener">mesh 个人 AI 网格</a>
+        <a class="btn" href="https://github.com/wangzi5151/github-complete-guide" rel="noopener">GitHub 完全指南</a>
+      </div>
+    </header>
+
+    <section aria-labelledby="featured">
+      <h2 id="featured">代表作</h2>
+      <p class="section-note">20 多个开源项目里，这几个是主线。</p>
+      <div class="grid">
+        <article class="card">
+          <h3><a href="https://github.com/wangzi5151/mesh" rel="noopener">mesh</a></h3>
+          <p>个人 AI 网格：把手机、旧笔记本、树莓派的 AI agent 连成一张网，一个大任务拆成 DAG 谁空谁领，产物按块级增量回收并自动分发到各机器。零第三方依赖，已发布到 PyPI。</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">pip install p2pmesh</span><span class="tag">零依赖</span></div>
+        </article>
+
+        <article class="card">
+          <h3><a href="https://github.com/wangzi5151/github-complete-guide" rel="noopener">github-complete-guide</a></h3>
+          <p>面向中文开发者的 GitHub 完全指南：从 Git / GitHub 入门，到 Actions、AI、DevOps、开源协作，111 篇教程与实战练习，中英文双语。</p>
+          <div class="tags"><span class="tag">教程</span><span class="tag">111 篇</span><span class="tag">中英双语</span></div>
+        </article>
+
+        <article class="card">
+          <h3><a href="https://github.com/wangzi5151/flash-llama" rel="noopener">flash-llama</a></h3>
+          <p>极速 GGUF：安卓本地大模型运行器，基于 llama.cpp 原生 CPU 推理，流式输出，不用联网也能在手机上跑模型。</p>
+          <div class="tags"><span class="tag">Kotlin</span><span class="tag">Android</span><span class="tag">本地 LLM</span></div>
+        </article>
+
+        <article class="card">
+          <h3><a href="https://github.com/wangzi5151/zenfocus" rel="noopener">zenfocus</a></h3>
+          <p>开源、无广告、离线优先的跨平台专注计时器，Flutter 构建，有现成 APK。最接近成品的一个小应用。</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">离线</span></div>
+        </article>
+
+        <article class="card">
+          <h3><a href="https://github.com/wangzi5151/nethole-tester" rel="noopener">nethole-tester</a></h3>
+          <p>抓住「网没断但就是卡」的瞬间：检测间歇性丢包、延迟尖峰和 TCP 黑洞，保存证据，生成能发给运营商的报告和离线 HTML 报告。零遥测。</p>
+          <div class="tags"><span class="tag">Go</span><span class="tag">网络诊断</span><span class="tag">零遥测</span></div>
+        </article>
+
+        <article class="card">
+          <h3><a href="https://github.com/wangzi5151/mcpscope" rel="noopener">mcpscope</a></h3>
+          <p>终端里的 MCP 服务器调试器，像 Postman 之于 MCP：浏览和调用 tools、resources、prompts，保留调用历史，单个静态二进制，SSH 里也能用。</p>
+          <div class="tags"><span class="tag">Go</span><span class="tag">MCP</span><span class="tag">终端工具</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="mesh-highlight">
+      <h2 id="mesh-highlight">正在推进：mesh</h2>
+      <p class="section-note">旧设备不该吃灰，它们可以一起干活。</p>
+      <div class="highlight">
+        <p>
+          mesh 把手边已有的设备连成一张个人 AI 网格：任务拆成 DAG 分发到各节点，
+          产物用块级增量同步，节点离线一晚也能自动补送。整个项目零第三方依赖，
+          一行 <code>pip install p2pmesh</code> 就能装，导入还是 <code>import mesh</code>。
+        </p>
+        <p>
+          最新版 0.5.4 加入了流式差分，大文件不再被 64MB 上限卡住；
+          令牌带过期时间，远程接口有限流。代码和文档都在
+          <a href="https://github.com/wangzi5151/mesh" rel="noopener">github.com/wangzi5151/mesh</a>。
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="principles">
+      <h2 id="principles">做东西的原则</h2>
+      <p class="section-note">这几条贯穿我大部分项目。</p>
+      <div class="principles">
+        <div class="principle">
+          <h3>本地优先</h3>
+          <p>数据先留在自己设备上，能离线跑就不依赖云端，断网也不该变砖。</p>
+        </div>
+        <div class="principle">
+          <h3>零依赖</h3>
+          <p>能用标准库解决就不引入第三方包，装得上、跑得久、少出供应链问题。</p>
+        </div>
+        <div class="principle">
+          <h3>旧设备再利用</h3>
+          <p>旧手机、旧笔记本、树莓派都是算力，连起来就是一张自己的网。</p>
+        </div>
+        <div class="principle">
+          <h3>无广告、无遥测</h3>
+          <p>工具就是工具，不偷偷上报，不塞广告，代码公开可查。</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="more">
+      <h2 id="more">还有这些</h2>
+      <p class="section-note">
+        安卓工具、网络工具、日常小应用和游戏实验，都在
+        <a href="https://github.com/wangzi5151?tab=repositories" rel="noopener">GitHub 仓库列表</a>里，
+        比如滚动密钥加密的 keyroll、手机与 Linux 互联的 linux-file-bridge。
+      </p>
+    </section>
+
+    <footer>
+      <span>© wangzi5151 · 个人非商业开源项目</span>
+      <span><a href="https://github.com/wangzi5151" rel="noopener">github.com/wangzi5151</a></span>
+    </footer>
+  </div>
+</body>
+</html>
