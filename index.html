@@ -1250,14 +1250,14 @@
         "iDroid-Lite":"저사양 안드로이드에서 현대 iOS를: tiann/iDroid의 fork로 메모리, 저장 공간, 렌더링 예산에 집중. 2026-12-25 아카이브해 중단, 코드와 PR은 보관되어 언제든 재개 가능."
       }
     };
-    var META_I18N = {
+    var META_WORDS = {
       en:{"本地 LLM":"local LLM","跨环境":"cross-environment","本地优先 · 零依赖":"local-first · zero-dep","终端调试":"terminal debugger","双语":"bilingual","终端仪表盘":"terminal dashboard","仓库健康审计":"repo health audit","内网穿透":"tunneling","网络诊断 · 零遥测":"network diagnostics · no telemetry","纯本地 · 单文件":"fully local · single file","跨平台 · 无遥测":"cross-platform · no telemetry","完全离线":"fully offline","算法":"algorithm","离线 3 万余条":"30k+ offline entries","局域网投屏":"LAN casting","模拟交易 · 娱乐向":"simulated trading · for fun","加密":"encryption","约 30KB":"~30KB","零网络":"zero network","离线优先 · PWA":"offline-first · PWA","Debian 12 衍生":"Debian 12 derivative","低配安卓跑 iOS":"iOS on low-end Android"},
       ja:{"本地 LLM":"ローカル LLM","跨环境":"環境横断","本地优先 · 零依赖":"ローカル優先 · 依存ゼロ","终端调试":"ターミナルデバッグ","双语":"二言語","终端仪表盘":"ターミナルダッシュボード","仓库健康审计":"リポジトリ健康監査","内网穿透":"トンネリング","网络诊断 · 零遥测":"ネットワーク診断 · テレメトリなし","纯本地 · 单文件":"完全ローカル · 単一ファイル","跨平台 · 无遥测":"クロスプラットフォーム · テレメトリなし","完全离线":"完全オフライン","算法":"アルゴリズム","离线 3 万余条":"オフライン 3 万件超","局域网投屏":"LAN 投映","模拟交易 · 娱乐向":"模擬取引 · エンタメ","加密":"暗号化","约 30KB":"約 30KB","零网络":"ネットワークゼロ","离线优先 · PWA":"オフライン優先 · PWA","Debian 12 衍生":"Debian 12 派生","低配安卓跑 iOS":"低スペック Android で iOS"},
       ko:{"本地 LLM":"로컬 LLM","跨环境":"환경 간","本地优先 · 零依赖":"로컬 우선 · 의존성 제로","终端调试":"터미널 디버거","双语":"이중 언어","终端仪表盘":"터미널 대시보드","仓库健康审计":"저장소 건강 감사","内网穿透":"터널링","网络诊断 · 零遥测":"네트워크 진단 · 텔레메트리 없음","纯本地 · 单文件":"완전 로컬 · 단일 파일","跨平台 · 无遥测":"크로스플랫폼 · 텔레메트리 없음","完全离线":"완전 오프라인","算法":"알고리즘","离线 3 万余条":"오프라인 3만 건 이상","局域网投屏":"LAN 전송","模拟交易 · 娱乐向":"모의 거래 · 오락용","加密":"암호화","约 30KB":"약 30KB","零网络":"네트워크 제로","离线优先 · PWA":"오프라인 우선 · PWA","Debian 12 衍生":"Debian 12 파생","低配安卓跑 iOS":"저사양 안드로이드에서 iOS"}
     };
     function trMeta(meta){
       if (LANG === "zh") return meta;
-      var dict = META_I18N[LANG] || {};
+      var dict = META_WORDS[LANG] || {};
       var out = meta;
       Object.keys(dict).forEach(function(k){ out = out.split(k).join(dict[k]); });
       return out;
