@@ -12,6 +12,22 @@
   <meta property="og:url" content="https://wangzi5151.github.io/">
   <meta property="og:image" content="https://wangzi5151.github.io/og.png">
   <meta name="twitter:card" content="summary_large_image">
+  <script>
+    (function(){
+      try{
+        var s = localStorage.getItem("wangzi-style");
+        var l = localStorage.getItem("wangzi-lang");
+        if (!l) {
+          var nav = (navigator.language || "zh").toLowerCase();
+          l = nav.indexOf("ja") === 0 ? "ja" : nav.indexOf("ko") === 0 ? "ko" :
+              nav.indexOf("zh") === 0 ? "zh" : "en";
+        }
+        document.documentElement.dataset.style = (s === "claude") ? "claude" : "glass";
+        document.documentElement.dataset.lang = l;
+        document.documentElement.lang = {zh:"zh-CN",en:"en",ja:"ja",ko:"ko"}[l] || "zh-CN";
+      }catch(e){}
+    })();
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <style>
     :root{
@@ -517,6 +533,113 @@
       *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
       .reveal{opacity:1;transform:none}
     }
+
+    /* ---------- language + style controls ---------- */
+    .nav-controls{display:flex;align-items:center;gap:8px;margin-left:6px}
+    .nav-controls select,.style-btn{
+      appearance:none;-webkit-appearance:none;cursor:pointer;
+      font-family:var(--sans);font-size:14px;color:var(--ink);
+      padding:8px 30px 8px 14px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.8);
+      background:
+        linear-gradient(45deg,transparent 50%,var(--muted) 50%) calc(100% - 17px) 55%/6px 6px no-repeat,
+        linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.22));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.98), 0 6px 14px rgba(93,64,42,.1);
+      outline:none;transition:border-color .2s ease,box-shadow .2s ease;
+    }
+    .style-btn{padding:8px 14px;background:linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.22))}
+    .nav-controls select:hover,.style-btn:hover{border-color:var(--clay)}
+    .nav-controls select:focus-visible,.style-btn:focus-visible{box-shadow:0 0 0 4px rgba(217,119,87,.22)}
+    @media (max-width:980px){
+      .nav-links{display:none}
+      .nav-controls{margin-left:auto}
+    }
+    @media (max-width:640px){
+      .nav-inner{gap:8px;padding:8px 10px 8px 14px}
+      .brand{font-size:18px;gap:7px}
+      .brand svg{width:30px;height:30px;padding:4px}
+      .nav-controls{margin-left:auto;gap:6px}
+      .nav-controls select,.style-btn{font-size:13px;padding:7px 24px 7px 10px}
+      .style-btn{padding:7px 10px}
+      .nav .btn{margin-left:0;padding:7px 13px;font-size:14px}
+    }
+    @media (max-width:400px){
+      .brand{font-size:0}
+      .brand svg{width:32px;height:32px}
+    }
+
+    /* ---------- second style: Claude official-site inspired, flat & calm ---------- */
+    html[data-style="claude"] body{background:#faf9f5}
+    html[data-style="claude"] .ambient{display:none}
+    html[data-style="claude"] #progress{background:#d97757}
+    html[data-style="claude"] .nav{top:0;padding:0}
+    html[data-style="claude"] .nav-inner{
+      max-width:none;border-radius:0;border:none;border-bottom:1px solid #e8e6dc;
+      padding:16px clamp(20px,4vw,44px);
+      background:rgba(250,249,245,.94);
+      -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+      box-shadow:none;overflow:visible;
+    }
+    html[data-style="claude"] .nav.scrolled .nav-inner{padding-top:12px;padding-bottom:12px;background:rgba(250,249,245,.97);box-shadow:0 1px 0 #e8e6dc}
+    html[data-style="claude"] .nav-inner::before,html[data-style="claude"] .nav-inner::after{display:none}
+    html[data-style="claude"] .brand svg{background:none;border:none;box-shadow:none;padding:0;width:27px;height:27px;animation:none}
+    html[data-style="claude"] .brand,html[data-style="claude"] .nav-links a{text-shadow:none}
+    html[data-style="claude"] .nav-links{gap:30px}
+    html[data-style="claude"] .nav-links a{padding:3px 0;border-radius:0}
+    html[data-style="claude"] .nav-links a:hover{background:none;box-shadow:none;color:#141413}
+    html[data-style="claude"] .nav-links a::after{display:block}
+    html[data-style="claude"] .nav-controls select,html[data-style="claude"] .style-btn{
+      background-color:#f5f4ed;border:1px solid #e0ddd2;box-shadow:none;
+    }
+    html[data-style="claude"] .nav-controls select{
+      background:
+        linear-gradient(45deg,transparent 50%,#6c6a64 50%) calc(100% - 17px) 55%/6px 6px no-repeat,#f5f4ed;
+    }
+    html[data-style="claude"] .nav .btn-dark,html[data-style="claude"] .btn-dark{background:#141413;box-shadow:none}
+    html[data-style="claude"] .btn-dark:hover{background:#2c2c2a;box-shadow:none;transform:none}
+    html[data-style="claude"] .btn-clay{background:#d97757}
+    html[data-style="claude"] .btn-clay:hover{background:#c96442;box-shadow:none;transform:none}
+    html[data-style="claude"] .btn-ghost{background:#fff;border-color:#d8d2c4;box-shadow:none}
+    html[data-style="claude"] .btn:hover{transform:none}
+    html[data-style="claude"] .hero{padding-top:88px}
+    html[data-style="claude"] .eyebrow{background:#f5f4ed;border-color:#e8e6dc;box-shadow:none;animation:none}
+    html[data-style="claude"] .eyebrow::before{animation:none}
+    html[data-style="claude"] h1{animation:none;letter-spacing:-.02em}
+    html[data-style="claude"] h1 .shine{background:none;color:#d97757;animation:none}
+    html[data-style="claude"] .lede,html[data-style="claude"] .hero-actions,html[data-style="claude"] .stage-wrap{animation:none}
+    html[data-style="claude"] .chip,html[data-style="claude"] .stage-glow{display:none}
+    html[data-style="claude"] .stage{background:#1f1e1d;border-color:#1f1e1d;border-radius:24px;box-shadow:0 24px 60px rgba(20,20,19,.16)}
+    html[data-style="claude"] .terminal{background:#262624}
+    html[data-style="claude"] .stats{background:#f5f4ed;border-color:#e8e6dc;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:24px}
+    html[data-style="claude"] .flagship{background:#f0eee6;border-color:#e8e6dc;border-radius:24px}
+    html[data-style="claude"] .flagship.dark{background:#1f1e1d;border-color:#1f1e1d}
+    html[data-style="claude"] .flagship::before{display:none}
+    html[data-style="claude"] .pill{background:#faf9f5;border-color:#e0ddd2}
+    html[data-style="claude"] .dark .pill{background:rgba(255,255,255,.06);border-color:#3a3935}
+    html[data-style="claude"] .toolbar{
+      position:static;background:#f5f4ed;border-color:#e8e6dc;box-shadow:none;
+      -webkit-backdrop-filter:none;backdrop-filter:none;border-radius:24px;
+    }
+    html[data-style="claude"] .filter-btn{background:#fff;border-color:#e0ddd2;box-shadow:none}
+    html[data-style="claude"] .filter-btn:hover{transform:none;border-color:#141413}
+    html[data-style="claude"] .filter-btn.active{background:#141413;border-color:#141413;box-shadow:none}
+    html[data-style="claude"] .search input{background:#fff;border-color:#e0ddd2;box-shadow:none}
+    html[data-style="claude"] .card{background:#fff;border-color:#e8e6dc;box-shadow:none;border-radius:20px}
+    html[data-style="claude"] .card::before{display:none}
+    html[data-style="claude"] .card:hover{border-color:#d8d2c4;box-shadow:0 12px 32px rgba(20,20,19,.07)}
+    html[data-style="claude"] .card-icon{background:#f5f4ed;border-color:#e8e6dc}
+    html[data-style="claude"] .panel{background:#f5f4ed;border-color:#e8e6dc;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:24px}
+    html[data-style="claude"] .bar{background:#e8e6dc}
+    html[data-style="claude"] .bar i{background:#d97757}
+    html[data-style="claude"] .principle:hover{background:none;padding-left:6px}
+    html[data-style="claude"] .cta{background:#141413;border-radius:24px}
+    html[data-style="claude"] .cta::before,html[data-style="claude"] .cta::after{display:none}
+    html[data-style="claude"] #to-top{background:#fff;border-color:#e0ddd2;box-shadow:0 10px 26px rgba(20,20,19,.12);-webkit-backdrop-filter:none;backdrop-filter:none}
+    html[data-style="claude"] .reveal{transform:translateY(16px);transition-duration:.6s}
+    @media (max-width:640px){
+      html[data-style="claude"] .nav-inner{padding:12px 16px}
+      html[data-style="claude"] .hero{padding-top:56px}
+    }
   </style>
 </head>
 <body>
@@ -543,6 +666,15 @@
         <a href="#projects">全部项目</a>
         <a href="#story">语言与历程</a>
         <a href="#principles">原则</a>
+      </div>
+      <div class="nav-controls">
+        <select id="lang-select" aria-label="语言 / Language">
+          <option value="zh">中文</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+        </select>
+        <button class="style-btn" id="style-btn" type="button" aria-label="切换风格"></button>
       </div>
       <a class="btn btn-dark" href="https://github.com/wangzi5151" rel="noopener">GitHub</a>
     </div>
@@ -795,27 +927,437 @@
       ["Go",8],["Kotlin",4],["Java",4],["Python",3],["HTML",2],
       ["JavaScript",2],["Dart",1],["Rust",1],["Shell",1],["C++",1]
     ];
+
+    /* ---- languages: zh / en / ja / ko ---- */
+    var LANG = document.documentElement.dataset.lang || "zh";
+    if (["zh","en","ja","ko"].indexOf(LANG) === -1) LANG = "zh";
+    var UI = {
+      en: {
+        "旗舰":"Flagships","全部项目":"All projects","语言与历程":"Languages & journey","原则":"Principles",
+        "让旧设备，":"Old devices,","重新开始":"thinking ","思考":"again","。":".",
+        "我是 wangzi5151，做本地优先、零依赖、离线可用的开源工具。 从个人 AI 网格、安卓本地大模型，到网络诊断、安全加密和中文 GitHub 指南—— 27 个项目，同一个信念：工具应该属于使用它的人。":
+        "I'm wangzi5151. I build local-first, zero-dependency, offline-ready open-source tools — from a personal AI mesh and on-device Android LLMs to network diagnostics, encryption and a Chinese GitHub guide. 27 projects, one belief: tools should belong to the people who use them.",
+        "看旗舰项目":"See the flagships","浏览全部 27 个项目":"Browse all 27 projects",
+        "DAG 调度":"DAG scheduling","零第三方依赖":"Zero dependencies","离线可用":"Works offline",
+        "mesh — 个人 AI 网格":"mesh — personal AI mesh",
+        "PyPI 已发布 · v0.5.4 · 613 个测试":"On PyPI · v0.5.4 · 613 tests",
+        "谁空谁领":"whoever is free","手机":"Phone","agent 节点":"agent node","旧笔记本":"Old laptop","树莓派":"Raspberry Pi","台式机":"Desktop",
+        "大任务拆成 DAG 分发到各节点，产物用块级增量同步，节点离线一晚也能自动补送。 一行安装，":
+        "Big jobs are split into a DAG across nodes; artifacts sync as block-level deltas, and a node that was offline all night catches up automatically. One line to install — ",
+        "还是那个 mesh。":" is still just mesh.",
+        "开源项目作品":"open-source projects","mesh 自动化测试":"mesh automated tests","GitHub 指南教程":"guide tutorials","种":"","编程语言":"programming languages",
+        "两个旗舰，":"Two flagships,","一条主线。":"one throughline.",
+        "一个让设备自己组网干活，一个把 GitHub 讲给中文开发者听。它们是我投入最多、也最能代表我的两个项目。":
+        "One lets devices form a network and get work done; the other explains GitHub to Chinese developers. They are where I have invested the most, and they represent me best.",
+        "个人 AI 网格":"personal AI mesh",
+        "手机、旧笔记本、树莓派的 AI agent 连成一张网：任务拆成 DAG 谁空谁领，产物按块级增量回收并自动分发。流式差分突破大文件上限，令牌带过期，远程接口有限流，隔夜节点自动补送。":
+        "AI agents on a phone, an old laptop and a Raspberry Pi form one network: tasks split into a DAG, whoever is free takes them, and artifacts come back as block-level deltas. Streaming diffs lift the large-file cap, tokens expire, remote endpoints are rate-limited, and overnight nodes catch up on their own.",
+        "613 个测试":"613 tests","查看 mesh":"View mesh",
+        "Guide · 中英双语 · ★7 ⑂6":"Guide · Chinese & English · ★7 ⑂6","完全指南":"complete guide",
+        "从注册账号、第一次提交，到 Actions 自动化、AI 协作、DevOps 与开源维护。111 篇教程、39 个实战练习，每篇都能照着动手，是目前星和 fork 最多的仓库（★7 ⑂6）。":
+        "From signing up and your first commit to Actions automation, AI collaboration, DevOps and open-source maintenance. 111 tutorials and 39 hands-on exercises, each one follow-along — currently my most-starred and most-forked repo (★7 ⑂6).",
+        "111 篇教程":"111 tutorials","39 个练习":"39 exercises","W1–W30 进阶专题":"W1–W30 advanced topics","阅读指南":"Read the guide",
+        "全部 27 个项目，":"All 27 projects,","一次看完。":"in one place.",
+        "按方向筛选，或者直接搜索名字。每一个都开源、非商业，大多数离线可用。":
+        "Filter by area, or search by name. Every one is open source and non-commercial; most work offline.",
+        "全部":"All","AI 与本地智能":"AI & local intelligence","开发者工具":"Developer tools","安卓应用":"Android apps","安全与本地数据":"Security & local data","系统与游戏实验":"Systems & game experiments",
+        "没有找到匹配的项目，换个关键词试试。":"No matching projects — try another keyword.",
+        "用什么写，":"What they're written in,","走到哪一步。":"and how far they've come.",
+        "Go 写工具、Kotlin 与 Java 写安卓、Python 做网格与智能。语言不重要，重要的是每个项目都真正能跑。":
+        "Go for tools, Kotlin and Java for Android, Python for the mesh and intelligence. The language matters less than that every project actually runs.",
+        "语言分布":"Language mix","最近的里程碑":"Recent milestones",
+        "指南全方位改造合并 · iDroid Lite 归档":"Guide overhaul merged · iDroid Lite archived",
+        "按读者反馈重写指南主线与篇幅，汉字从 27.4 万砍到 19.2 万；同一天 iDroid Lite 归档暂停。":
+        "Rewrote the guide's throughline and length from reader feedback, cutting 274k Chinese characters to 192k; iDroid Lite was archived the same day.",
+        "iDroid Lite 推进中":"iDroid Lite in progress",
+        "低配安卓跑现代 iOS 的 fork：存储与内存预算已压低，启动自救与真机诊断开发中。":
+        "A fork for running modern iOS on lower-end Android: storage and memory budgets cut, boot self-rescue and on-device diagnostics in development.",
+        "mesh 0.5.4 发布 · 个人网站上线":"mesh 0.5.4 released · this site launched",
+        "流式差分版 mesh 登上 PyPI，这个网站也在同一天开通。":"mesh with streaming diffs landed on PyPI; this site went live the same day.",
+        "六个仓库同日完善合并":"Six repos improved and merged in one day",
+        "指南、keyroll、zenfocus、sour-quotes、geekbox 与 mesh 0.5.4 全部合并，CI 全绿。":
+        "The guide, keyroll, zenfocus, sour-quotes, geekbox and mesh 0.5.4 all merged, CI green across the board.",
+        "mesh 0.5.3 登上 PyPI":"mesh 0.5.3 lands on PyPI",
+        "，版本号显示问题一并修复验证。":" — with the version-display bug fixed and verified.",
+        "第一梯队五仓完善":"First-tier five repos improved",
+        "mesh、linux-file-bridge、flash-llama、mcpscope、nethole-tester 五个 PR 全部合并。":
+        "All five PRs merged: mesh, linux-file-bridge, flash-llama, mcpscope and nethole-tester.",
+        "主页大扫除":"Profile cleanup",
+        "逐个审查全部仓库，归档不再维护的，留下真正的主线。":"Reviewed every repo one by one, archived what was no longer maintained, kept the real throughline.",
+        "做东西的四条原则":"Four principles for building",
+        "这几条贯穿我大部分项目，也是我判断一个工具值不值得做的标准。":
+        "These run through most of my projects, and they are how I judge whether a tool is worth building.",
+        "本地优先":"Local first","数据先留在自己设备上。能离线跑就不依赖云端，断网也不该变砖。":
+        "Data stays on your own device first. If it can run offline, it should not depend on the cloud — losing the network should not brick it.",
+        "零依赖":"Zero dependencies","能用标准库解决就不引入第三方包。装得上、跑得久，也少出供应链问题。":
+        "If the standard library can do it, no third-party package. Easier to install, longer-lived, fewer supply-chain surprises.",
+        "旧设备再利用":"Reuse old devices","旧手机、旧笔记本、树莓派都是算力。连起来，就是一张属于自己的网。":
+        "Old phones, old laptops and Raspberry Pis are all compute. Connect them and you have a network of your own.",
+        "无广告、无遥测":"No ads, no telemetry","工具就是工具。不偷偷上报，不塞广告，代码公开，任何人都能查。":
+        "A tool is a tool. No silent reporting, no ads stuffed in, code in the open for anyone to inspect.",
+        "代码都在 GitHub，":"The code is all on GitHub —","欢迎来看看。":"come take a look.",
+        "27 个项目全部开源、非商业。觉得有用就给个 star，遇到问题就开 issue，我都会看。":
+        "All 27 projects are open source and non-commercial. Star what helps you, open an issue when something breaks — I read them all.",
+        "访问 GitHub 主页":"Visit my GitHub","从 mesh 开始":"Start with mesh",
+        "本地优先、零依赖、离线可用的开源工具。让旧设备重新开始思考。":
+        "Local-first, zero-dependency, offline-ready open-source tools. Old devices, thinking again.",
+        "精选":"Featured","GitHub 完全指南":"GitHub complete guide","工具":"Tools","本站":"This site","旗舰项目":"Flagships","本站源码":"Site source",
+        "© wangzi5151 · 个人非商业开源项目":"© wangzi5151 · personal non-commercial open source",
+        "纯静态页面 · 零外部依赖 · 动画在本机运行":"Fully static · zero external dependencies · animation runs locally"
+      },
+      ja: {
+        "旗舰":"代表作","全部项目":"全プロジェクト","语言与历程":"言語と歩み","原则":"原則",
+        "让旧设备，":"古いデバイスに、","重新开始":"再び","思考":"考えさせる","。":"。",
+        "我是 wangzi5151，做本地优先、零依赖、离线可用的开源工具。 从个人 AI 网格、安卓本地大模型，到网络诊断、安全加密和中文 GitHub 指南—— 27 个项目，同一个信念：工具应该属于使用它的人。":
+        "wangzi5151 です。ローカル優先・依存ゼロ・オフラインで使えるオープンソースツールを作っています。個人 AI メッシュ、Android ローカル LLM から、ネットワーク診断、暗号化、中国語 GitHub ガイドまで——27 プロジェクト、信念はひとつ。ツールは使う人のものであるべきです。",
+        "看旗舰项目":"代表作を見る","浏览全部 27 个项目":"27 プロジェクトをすべて見る",
+        "DAG 调度":"DAG スケジューリング","零第三方依赖":"サードパーティ依存ゼロ","离线可用":"オフライン対応",
+        "mesh — 个人 AI 网格":"mesh — 個人 AI メッシュ",
+        "PyPI 已发布 · v0.5.4 · 613 个测试":"PyPI 公開中 · v0.5.4 · テスト 613 件",
+        "谁空谁领":"空いた者が担当","手机":"スマホ","agent 节点":"agent ノード","旧笔记本":"古いノート PC","树莓派":"Raspberry Pi","台式机":"デスクトップ",
+        "大任务拆成 DAG 分发到各节点，产物用块级增量同步，节点离线一晚也能自动补送。 一行安装，":
+        "大きなタスクは DAG に分割して各ノードへ配布し、成果物はブロック単位の差分で同期。一晩オフラインだったノードも自動で追いつきます。インストールは一行、",
+        "还是那个 mesh。":" はいつもの mesh です。",
+        "开源项目作品":"オープンソース作品","mesh 自动化测试":"mesh 自動テスト","GitHub 指南教程":"ガイドのチュートリアル","种":"種","编程语言":"プログラミング言語",
+        "两个旗舰，":"二つの代表作、","一条主线。":"一本の軸。",
+        "一个让设备自己组网干活，一个把 GitHub 讲给中文开发者听。它们是我投入最多、也最能代表我的两个项目。":
+        "一つはデバイス同士がネットワークを組んで仕事をし、もう一つは GitHub を中国語開発者に解説します。最も力を入れ、私を最もよく表す二つです。",
+        "个人 AI 网格":"個人 AI メッシュ",
+        "手机、旧笔记本、树莓派的 AI agent 连成一张网：任务拆成 DAG 谁空谁领，产物按块级增量回收并自动分发。流式差分突破大文件上限，令牌带过期，远程接口有限流，隔夜节点自动补送。":
+        "スマホ、古いノート PC、Raspberry Pi の AI agent が一つのネットワークに。タスクは DAG に分割され、空いた者が担当し、成果物はブロック差分で回収・配布されます。ストリーミング差分で大容量ファイルの上限を突破、トークンには期限、リモート API にはレート制限、翌朝のノードは自動で追いつきます。",
+        "613 个测试":"テスト 613 件","查看 mesh":"mesh を見る",
+        "Guide · 中英双语 · ★7 ⑂6":"Guide · 中国語/英語 · ★7 ⑂6","完全指南":"完全ガイド",
+        "从注册账号、第一次提交，到 Actions 自动化、AI 协作、DevOps 与开源维护。111 篇教程、39 个实战练习，每篇都能照着动手，是目前星和 fork 最多的仓库（★7 ⑂6）。":
+        "アカウント登録と最初のコミットから、Actions 自動化、AI 協働、DevOps、OSS 運用まで。チュートリアル 111 本、実践演習 39 本、すべて手を動かしながら学べます。現在スターと fork が最も多いリポジトリです（★7 ⑂6）。",
+        "111 篇教程":"チュートリアル 111 本","39 个练习":"演習 39 本","W1–W30 进阶专题":"W1–W30 応用トピック","阅读指南":"ガイドを読む",
+        "全部 27 个项目，":"全 27 プロジェクトを、","一次看完。":"一度に。",
+        "按方向筛选，或者直接搜索名字。每一个都开源、非商业，大多数离线可用。":
+        "分野で絞り込むか、名前で検索してください。すべてオープンソース・非商用で、大半はオフラインで使えます。",
+        "全部":"すべて","AI 与本地智能":"AI とローカル知能","开发者工具":"開発者ツール","安卓应用":"Android アプリ","安全与本地数据":"セキュリティとローカルデータ","系统与游戏实验":"システムとゲーム実験",
+        "没有找到匹配的项目，换个关键词试试。":"一致するプロジェクトがありません。別のキーワードをお試しください。",
+        "用什么写，":"何で書かれ、","走到哪一步。":"どこまで来たか。",
+        "Go 写工具、Kotlin 与 Java 写安卓、Python 做网格与智能。语言不重要，重要的是每个项目都真正能跑。":
+        "ツールは Go、Android は Kotlin と Java、メッシュと知能は Python。言語より、すべてのプロジェクトが実際に動くことが大切です。",
+        "语言分布":"言語の内訳","最近的里程碑":"最近のマイルストーン",
+        "指南全方位改造合并 · iDroid Lite 归档":"ガイド全面改修マージ · iDroid Lite アーカイブ",
+        "按读者反馈重写指南主线与篇幅，汉字从 27.4 万砍到 19.2 万；同一天 iDroid Lite 归档暂停。":
+        "読者のフィードバックでガイドの軸と分量を書き直し、中国語 27.4 万字を 19.2 万字に削減。同日 iDroid Lite をアーカイブして一時停止しました。",
+        "iDroid Lite 推进中":"iDroid Lite 進行中",
+        "低配安卓跑现代 iOS 的 fork：存储与内存预算已压低，启动自救与真机诊断开发中。":
+        "低スペック Android で現代 iOS を動かす fork。ストレージとメモリ予算を削減し、起動時の自己救済と実機診断を開発中でした。",
+        "mesh 0.5.4 发布 · 个人网站上线":"mesh 0.5.4 リリース · 本サイト公開",
+        "流式差分版 mesh 登上 PyPI，这个网站也在同一天开通。":"ストリーミング差分版 mesh が PyPI に公開され、本サイトも同日に開通しました。",
+        "六个仓库同日完善合并":"6 リポジトリを同日に改善・マージ",
+        "指南、keyroll、zenfocus、sour-quotes、geekbox 与 mesh 0.5.4 全部合并，CI 全绿。":
+        "ガイド、keyroll、zenfocus、sour-quotes、geekbox、mesh 0.5.4 がすべてマージされ、CI は全てグリーンでした。",
+        "mesh 0.5.3 登上 PyPI":"mesh 0.5.3 が PyPI に登場",
+        "，版本号显示问题一并修复验证。":"。バージョン表示の問題も修正・検証済みです。",
+        "第一梯队五仓完善":"第一陣 5 リポジトリの改善",
+        "mesh、linux-file-bridge、flash-llama、mcpscope、nethole-tester 五个 PR 全部合并。":
+        "mesh、linux-file-bridge、flash-llama、mcpscope、nethole-tester の 5 PR がすべてマージされました。",
+        "主页大扫除":"プロフィールの大掃除",
+        "逐个审查全部仓库，归档不再维护的，留下真正的主线。":"全リポジトリを一つずつ見直し、保守しないものをアーカイブして、本当の軸だけを残しました。",
+        "做东西的四条原则":"ものづくりの四原則",
+        "这几条贯穿我大部分项目，也是我判断一个工具值不值得做的标准。":
+        "これらは私のプロジェクトの大半を貫き、ツールを作る価値があるかを判断する基準でもあります。",
+        "本地优先":"ローカル優先","数据先留在自己设备上。能离线跑就不依赖云端，断网也不该变砖。":
+        "データはまず自分のデバイスに。オフラインで動くならクラウドに依存せず、ネットが切れても文鎮化しません。",
+        "零依赖":"依存ゼロ","能用标准库解决就不引入第三方包。装得上、跑得久，也少出供应链问题。":
+        "標準ライブラリで済むならサードパーティは入れません。導入しやすく、長く動き、サプライチェーンの問題も減ります。",
+        "旧设备再利用":"古いデバイスの再利用","旧手机、旧笔记本、树莓派都是算力。连起来，就是一张属于自己的网。":
+        "古いスマホもノート PC も Raspberry Pi も計算資源。つなげば、自分だけのネットワークになります。",
+        "无广告、无遥测":"広告なし・テレメトリなし","工具就是工具。不偷偷上报，不塞广告，代码公开，任何人都能查。":
+        "ツールはツール。こっそり送信せず、広告も詰め込まず、コードは公開され誰でも確認できます。",
+        "代码都在 GitHub，":"コードはすべて GitHub に。","欢迎来看看。":"ぜひご覧ください。",
+        "27 个项目全部开源、非商业。觉得有用就给个 star，遇到问题就开 issue，我都会看。":
+        "27 プロジェクトすべてオープンソース・非商用です。役に立ったら star を、問題があれば issue を。すべて目を通します。",
+        "访问 GitHub 主页":"GitHub プロフィールへ","从 mesh 开始":"mesh から始める",
+        "本地优先、零依赖、离线可用的开源工具。让旧设备重新开始思考。":
+        "ローカル優先・依存ゼロ・オフライン対応のオープンソースツール。古いデバイスに、再び考えさせる。",
+        "精选":"ピックアップ","GitHub 完全指南":"GitHub 完全ガイド","工具":"ツール","本站":"本サイト","旗舰项目":"代表作","本站源码":"サイトのソース",
+        "© wangzi5151 · 个人非商业开源项目":"© wangzi5151 · 個人の非商用オープンソース",
+        "纯静态页面 · 零外部依赖 · 动画在本机运行":"完全静的ページ · 外部依存ゼロ · アニメーションはローカル実行"
+      },
+      ko: {
+        "旗舰":"대표작","全部项目":"전체 프로젝트","语言与历程":"언어와 여정","原则":"원칙",
+        "让旧设备，":"오래된 기기가,","重新开始":"다시 ","思考":"생각하게","。":".",
+        "我是 wangzi5151，做本地优先、零依赖、离线可用的开源工具。 从个人 AI 网格、安卓本地大模型，到网络诊断、安全加密和中文 GitHub 指南—— 27 个项目，同一个信念：工具应该属于使用它的人。":
+        "wangzi5151입니다. 로컬 우선, 의존성 제로, 오프라인에서 쓸 수 있는 오픈소스 도구를 만듭니다. 개인 AI 메시와 안드로이드 로컬 LLM부터 네트워크 진단, 암호화, 중국어 GitHub 가이드까지 — 27개 프로젝트, 하나의 믿음: 도구는 사용하는 사람의 것이어야 합니다.",
+        "看旗舰项目":"대표작 보기","浏览全部 27 个项目":"27개 프로젝트 모두 보기",
+        "DAG 调度":"DAG 스케줄링","零第三方依赖":"서드파티 의존성 제로","离线可用":"오프라인 사용 가능",
+        "mesh — 个人 AI 网格":"mesh — 개인 AI 메시",
+        "PyPI 已发布 · v0.5.4 · 613 个测试":"PyPI 출시 · v0.5.4 · 테스트 613개",
+        "谁空谁领":"빈 사람이 맡기","手机":"휴대폰","agent 节点":"agent 노드","旧笔记本":"오래된 노트북","树莓派":"Raspberry Pi","台式机":"데스크톱",
+        "大任务拆成 DAG 分发到各节点，产物用块级增量同步，节点离线一晚也能自动补送。 一行安装，":
+        "큰 작업은 DAG로 나눠 각 노드에 분배하고, 산출물은 블록 단위 델타로 동기화합니다. 밤새 오프라인이던 노드도 자동으로 따라잡습니다. 한 줄 설치, ",
+        "还是那个 mesh。":" 는 여전히 그 mesh입니다.",
+        "开源项目作品":"오픈소스 프로젝트","mesh 自动化测试":"mesh 자동 테스트","GitHub 指南教程":"가이드 튜토리얼","种":"종","编程语言":"프로그래밍 언어",
+        "两个旗舰，":"두 개의 대표작,","一条主线。":"하나의 축.",
+        "一个让设备自己组网干活，一个把 GitHub 讲给中文开发者听。它们是我投入最多、也最能代表我的两个项目。":
+        "하나는 기기들이 스스로 네트워크를 이뤄 일하게 하고, 다른 하나는 GitHub를 중국어 개발자에게 설명합니다. 가장 많이 투자했고 저를 가장 잘 보여주는 두 프로젝트입니다.",
+        "个人 AI 网格":"개인 AI 메시",
+        "手机、旧笔记本、树莓派的 AI agent 连成一张网：任务拆成 DAG 谁空谁领，产物按块级增量回收并自动分发。流式差分突破大文件上限，令牌带过期，远程接口有限流，隔夜节点自动补送。":
+        "휴대폰, 오래된 노트북, Raspberry Pi의 AI agent가 하나의 네트워크를 이룹니다. 작업은 DAG로 나뉘어 빈 사람이 맡고, 산출물은 블록 델타로 회수·배포됩니다. 스트리밍 diff로 큰 파일 한계를 넘고, 토큰에는 만료가, 원격 API에는 속도 제한이 있으며, 밤을 넘긴 노드는 자동으로 따라잡습니다.",
+        "613 个测试":"테스트 613개","查看 mesh":"mesh 보기",
+        "Guide · 中英双语 · ★7 ⑂6":"Guide · 중국어/영어 · ★7 ⑂6","完全指南":"완전 가이드",
+        "从注册账号、第一次提交，到 Actions 自动化、AI 协作、DevOps 与开源维护。111 篇教程、39 个实战练习，每篇都能照着动手，是目前星和 fork 最多的仓库（★7 ⑂6）。":
+        "계정 가입과 첫 커밋부터 Actions 자동화, AI 협업, DevOps, 오픈소스 운영까지. 튜토리얼 111개와 실습 39개, 모두 따라 하며 배울 수 있습니다. 현재 별과 fork가 가장 많은 저장소입니다(★7 ⑂6).",
+        "111 篇教程":"튜토리얼 111개","39 个练习":"실습 39개","W1–W30 进阶专题":"W1–W30 심화 주제","阅读指南":"가이드 읽기",
+        "全部 27 个项目，":"전체 27개 프로젝트를,","一次看完。":"한 번에.",
+        "按方向筛选，或者直接搜索名字。每一个都开源、非商业，大多数离线可用。":
+        "분야별로 거르거나 이름으로 검색하세요. 모두 오픈소스·비상업용이며 대부분 오프라인에서 쓸 수 있습니다.",
+        "全部":"전체","AI 与本地智能":"AI와 로컬 지능","开发者工具":"개발자 도구","安卓应用":"안드로이드 앱","安全与本地数据":"보안과 로컬 데이터","系统与游戏实验":"시스템과 게임 실험",
+        "没有找到匹配的项目，换个关键词试试。":"일치하는 프로젝트가 없습니다. 다른 키워드를 시도해 보세요.",
+        "用什么写，":"무엇으로 만들었고,","走到哪一步。":"어디까지 왔는지.",
+        "Go 写工具、Kotlin 与 Java 写安卓、Python 做网格与智能。语言不重要，重要的是每个项目都真正能跑。":
+        "도구는 Go, 안드로이드는 Kotlin과 Java, 메시와 지능은 Python. 언어보다 모든 프로젝트가 실제로 돌아간다는 것이 중요합니다.",
+        "语言分布":"언어 분포","最近的里程碑":"최근 이정표",
+        "指南全方位改造合并 · iDroid Lite 归档":"가이드 전면 개편 병합 · iDroid Lite 아카이브",
+        "按读者反馈重写指南主线与篇幅，汉字从 27.4 万砍到 19.2 万；同一天 iDroid Lite 归档暂停。":
+        "독자 피드백으로 가이드의 축과 분량을 다시 써서 중국어 27.4만 자를 19.2만 자로 줄였습니다. 같은 날 iDroid Lite를 아카이브하고 중단했습니다.",
+        "iDroid Lite 推进中":"iDroid Lite 진행 중",
+        "低配安卓跑现代 iOS 的 fork：存储与内存预算已压低，启动自救与真机诊断开发中。":
+        "저사양 안드로이드에서 현대 iOS를 돌리는 fork. 저장 공간과 메모리 예산을 낮추고 부팅 자가 복구와 실기기 진단을 개발 중이었습니다.",
+        "mesh 0.5.4 发布 · 个人网站上线":"mesh 0.5.4 출시 · 이 사이트 공개",
+        "流式差分版 mesh 登上 PyPI，这个网站也在同一天开通。":"스트리밍 diff 버전 mesh가 PyPI에 올랐고, 이 사이트도 같은 날 열렸습니다.",
+        "六个仓库同日完善合并":"여섯 저장소를 하루에 개선·병합",
+        "指南、keyroll、zenfocus、sour-quotes、geekbox 与 mesh 0.5.4 全部合并，CI 全绿。":
+        "가이드, keyroll, zenfocus, sour-quotes, geekbox, mesh 0.5.4가 모두 병합됐고 CI는 전부 그린입니다.",
+        "mesh 0.5.3 登上 PyPI":"mesh 0.5.3 PyPI 출시",
+        "，版本号显示问题一并修复验证。":". 버전 표시 문제도 함께 수정·검증했습니다.",
+        "第一梯队五仓完善":"1군 다섯 저장소 개선",
+        "mesh、linux-file-bridge、flash-llama、mcpscope、nethole-tester 五个 PR 全部合并。":
+        "mesh, linux-file-bridge, flash-llama, mcpscope, nethole-tester의 PR 다섯 개가 모두 병합됐습니다.",
+        "主页大扫除":"프로필 대청소",
+        "逐个审查全部仓库，归档不再维护的，留下真正的主线。":"모든 저장소를 하나씩 검토해 더 이상 유지하지 않는 것은 아카이브하고 진짜 축만 남겼습니다.",
+        "做东西的四条原则":"만드는 네 가지 원칙",
+        "这几条贯穿我大部分项目，也是我判断一个工具值不值得做的标准。":
+        "이 원칙들은 제 프로젝트 대부분을 관통하며, 도구를 만들 가치가 있는지 판단하는 기준이기도 합니다.",
+        "本地优先":"로컬 우선","数据先留在自己设备上。能离线跑就不依赖云端，断网也不该变砖。":
+        "데이터는 먼저 자기 기기에 남습니다. 오프라인으로 돌 수 있으면 클라우드에 의존하지 않고, 네트워크가 끊겨도 벽돌이 되지 않습니다.",
+        "零依赖":"의존성 제로","能用标准库解决就不引入第三方包。装得上、跑得久，也少出供应链问题。":
+        "표준 라이브러리로 해결되면 서드파티 패키지를 넣지 않습니다. 설치가 쉽고 오래 가며 공급망 문제도 적습니다.",
+        "旧设备再利用":"오래된 기기 재활용","旧手机、旧笔记本、树莓派都是算力。连起来，就是一张属于自己的网。":
+        "오래된 휴대폰, 노트북, Raspberry Pi는 모두 연산 자원입니다. 연결하면 나만의 네트워크가 됩니다.",
+        "无广告、无遥测":"광고 없음, 텔레메트리 없음","工具就是工具。不偷偷上报，不塞广告，代码公开，任何人都能查。":
+        "도구는 도구입니다. 몰래 보고하지 않고 광고를 끼워 넣지 않으며, 코드는 공개돼 누구나 확인할 수 있습니다.",
+        "代码都在 GitHub，":"코드는 모두 GitHub에 있습니다 —","欢迎来看看。":"한번 둘러보세요.",
+        "27 个项目全部开源、非商业。觉得有用就给个 star，遇到问题就开 issue，我都会看。":
+        "27개 프로젝트 모두 오픈소스·비상업용입니다. 도움이 되면 star를, 문제가 있으면 issue를 남겨 주세요. 모두 읽습니다.",
+        "访问 GitHub 主页":"GitHub 프로필 방문","从 mesh 开始":"mesh부터 시작",
+        "本地优先、零依赖、离线可用的开源工具。让旧设备重新开始思考。":
+        "로컬 우선, 의존성 제로, 오프라인 사용 가능한 오픈소스 도구. 오래된 기기가 다시 생각하게.",
+        "精选":"추천","GitHub 完全指南":"GitHub 완전 가이드","工具":"도구","本站":"이 사이트","旗舰项目":"대표작","本站源码":"사이트 소스",
+        "© wangzi5151 · 个人非商业开源项目":"© wangzi5151 · 개인 비상업 오픈소스",
+        "纯静态页面 · 零外部依赖 · 动画在本机运行":"완전 정적 페이지 · 외부 의존성 제로 · 애니메이션은 로컬 실행"
+      }
+    };
+    var META_I18N = {
+      en:{title:"wangzi5151 — Old devices, thinking again",desc:"wangzi5151's developer homepage: 27 local-first, zero-dependency, offline-ready open-source projects.",search:"Search projects…",count:function(a,b){return "Showing " + a + " / " + b + " projects";},view:"View on GitHub",styleGlass:"⇄ Glass",styleClaude:"⇄ Claude",styleTitle:"Switch style: liquid glass / Claude",termComment:"# tasks split into a DAG · artifacts sync as deltas"},
+      ja:{title:"wangzi5151 — 古いデバイスに、再び考えさせる",desc:"wangzi5151 の開発者ホームページ：ローカル優先・依存ゼロ・オフライン対応のオープンソース 27 プロジェクト。",search:"プロジェクトを検索…",count:function(a,b){return a + " / " + b + " プロジェクトを表示中";},view:"GitHub で見る",styleGlass:"⇄ ガラス",styleClaude:"⇄ Claude",styleTitle:"スタイル切替：リキッドグラス / Claude",termComment:"# タスクは DAG に分割 · 成果物は差分同期"},
+      ko:{title:"wangzi5151 — 오래된 기기가 다시 생각하게",desc:"wangzi5151의 개발자 홈페이지: 로컬 우선, 의존성 제로, 오프라인 사용 가능한 오픈소스 27개 프로젝트.",search:"프로젝트 검색…",count:function(a,b){return a + " / " + b + "개 프로젝트 표시 중";},view:"GitHub에서 보기",styleGlass:"⇄ 글래스",styleClaude:"⇄ Claude",styleTitle:"스타일 전환: 리퀴드 글래스 / Claude",termComment:"# 작업은 DAG로 분할 · 산출물은 델타 동기화"},
+      zh:{title:"wangzi5151 — 让旧设备，重新开始思考",desc:"wangzi5151 的个人开发者主页：27 个本地优先、零依赖、离线可用的开源项目。mesh 个人 AI 网格、flash-llama 安卓本地大模型、GitHub 完全指南、zenfocus、mcpscope 等。",search:"搜索项目…",count:function(a,b){return "显示 " + a + " / " + b + " 个项目";},view:"在 GitHub 查看",styleGlass:"⇄ 玻璃",styleClaude:"⇄ Claude",styleTitle:"切换风格：液态玻璃 / Claude",termComment:"# 任务拆成 DAG，谁空谁领 · 产物增量回收"}
+    };
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+    var DESC_I18N = {
+      en:{
+        "mesh":"A personal AI mesh: agents on a phone, old laptop and Raspberry Pi form one network — tasks split into a DAG, whoever is free takes them, artifacts return as block-level deltas. Zero third-party dependencies.",
+        "flash-llama":"A fast GGUF local LLM runner for Android: native llama.cpp CPU inference with streaming output — the model runs on your phone, no network needed.",
+        "linux-file-bridge":"A secure file bridge between phone and Ubuntu Linux: multi-environment gateway plus MCP server, so a phone agent can reach projects across Ubuntu, proot and Termux.",
+        "promptforge":"A prompt engineering workbench: manage, version, test and ship your AI prompts. Local-first, free forever.",
+        "mcpscope":"A terminal debugger for MCP servers — Postman for MCP. Browse and call tools, resources and prompts from a single static binary.",
+        "github-complete-guide":"A complete GitHub guide for Chinese developers: 111 tutorials and 39 exercises, from getting started to Actions, AI, DevOps and open-source collaboration.",
+        "hubtop":"htop for GitHub: CI status, issues, PRs and releases for your repos, all on one terminal screen.",
+        "spec-guardian":"An open-source repo health auditor — not a code linter, but metadata, docs, build reproducibility and release hygiene.",
+        "tunmap":"An intranet tool mapper: enter a port, hit start, get a public URL. A simplified ngrok / frp alternative for everyday users.",
+        "nethole-tester":"Catches the “network isn't down, it's just stuck” moment: packet loss, latency spikes and TCP black holes, packaged into an evidence report for your ISP.",
+        "autohostswitch":"Cross-platform hosts manager: fully local, zero network, single file — one-click snapshot, switch and restore.",
+        "Portable-Sandboxer":"Install-free throwaway isolated sessions: a disposable sandbox for any program — not a VM, not Docker.",
+        "liteprocguard":"A purely local process resource guard: CPU caps, hard memory thresholds, auto-demotion and over-limit policies. Runs on Raspberry Pi and Termux too.",
+        "zenfocus":"An open-source, ad-free, offline-first focus timer with a ready APK. Quietly helps you spend a stretch of time well.",
+        "geekbox":"An Android geek toolbox: device, apps, media, dev, network and system modules plus an AI section. Native Kotlin + Jetpack Compose.",
+        "sour-quotes":"Daily sour quotes: 374 original stinging one-liners, daily check-ins, share cards, TTS reading, 9 themes, fully offline.",
+        "flashcard-master":"Spaced-repetition flashcards: SM-2 algorithm, zero-dependency pure frontend, plus an Android APK.",
+        "today-in-history":"On this day in history: browse and favorite any date, local-first with online incremental updates and 30,000+ offline entries built in.",
+        "lumocast":"Cast your Android screen live to Android, iPhone, Windows and Linux on the same LAN — audio and video in sync, under 90ms latency.",
+        "btc-sim":"A virtual crypto trading app: live K-line and order book, market/limit orders, take-profit, stop-loss and liquidation simulation. Native Java.",
+        "keyroll":"A rolling-key encryption tool: a rolling-key file vault for Android, v1.0 released and continuously hardened.",
+        "luanyu-cipher":"Turns key + plaintext into unreadable gibberish. PBKDF2 with 600k iterations plus AES-256-GCM, zero-permission APK.",
+        "clipvault-local":"A purely local clipboard history vault: copy and it's saved, hotkey to recall, data 100% on-device, zero accounts, zero ads.",
+        "ripple":"An offline-first collaborative board: no account system, every device keeps the full operation log, the server only relays and never judges conflicts.",
+        "wanglinux":"WangLinux 1.0 (Aurora): a Debian 12 derivative with its own signed apt repo, packages, metapackages and kernel ISO build kit.",
+        "myminiword":"Sandbox world ShaHe: an Android voxel sandbox game in Java + OpenGL ES — a world you can walk and dig, built from scratch.",
+        "iDroid-Lite":"Modern iOS on lower-end Android phones: a fork of tiann/iDroid focused on memory, storage and rendering budgets. Archived and paused on 2026-12-25; code and PRs kept, resumable anytime."
+      },
+      ja:{
+        "mesh":"個人 AI メッシュ：スマホ、古いノート PC、Raspberry Pi の agent が一つのネットワークに。タスクは DAG に分割され空いた者が担当、成果物はブロック差分で回収。サードパーティ依存ゼロ。",
+        "flash-llama":"高速 GGUF Android ローカル LLM ランナー：llama.cpp ネイティブ CPU 推論とストリーミング出力。ネット不要でモデルがスマホの中で動きます。",
+        "linux-file-bridge":"スマホと Ubuntu Linux の安全なファイル橋：多環境ゲートウェイ＋MCP サーバーで、スマホ agent が Ubuntu、proot、Termux を跨いでプロジェクトにアクセス。",
+        "promptforge":"プロンプトエンジニアリング作業台：AI プロンプトの管理、バージョン管理、テスト、公開。ローカル優先、永久無料。",
+        "mcpscope":"ターミナル用 MCP サーバーデバッガ——MCP 版 Postman。tools、resources、prompts の閲覧と呼び出しを単一静的バイナリで。",
+        "github-complete-guide":"中国語開発者向け GitHub 完全ガイド：チュートリアル 111 本、演習 39 本。入門から Actions、AI、DevOps、OSS 協働まで。",
+        "hubtop":"GitHub 版 htop：リポジトリの CI 状態、issue、PR、release をターミナル一画面で。",
+        "spec-guardian":"OSS リポジトリ健康監査ツール——コード linter ではなく、メタデータ、ドキュメント、ビルド再現性、リリース衛生を監査。",
+        "tunmap":"イントラネットツールマッパー：ポートを入れて開始すれば公開 URL が得られます。一般ユーザー向けに簡略化した ngrok / frp 代替。",
+        "nethole-tester":"「ネットは切れていないのに固まる」瞬間を捕捉：パケットロス、遅延スパイク、TCP ブラックホールを検出し、ISP に送れる証拠レポートを生成。",
+        "autohostswitch":"クロスプラットフォーム hosts 管理：完全ローカル、ネットワークゼロ、単一ファイル。ワンクリックでスナップショット、切替、復元。",
+        "Portable-Sandboxer":"インストール不要の使い捨て隔離セッション：任意のプログラムに用済み後廃棄の隔離環境を。VM でも Docker でもありません。",
+        "liteprocguard":"完全ローカルなプロセス資源ガード：CPU 上限、メモリ硬閾値、自動降格、超過ポリシー。Raspberry Pi と Termux でも動作。",
+        "zenfocus":"オープンソース、広告なし、オフライン優先の集中タイマー。APK あり。静かに時間をうまく使う手助けをします。",
+        "geekbox":"Android ギークツールボックス：デバイス、アプリ、メディア、開発、ネットワーク、システムの 6 モジュール＋AI セクション。ネイティブ Kotlin + Jetpack Compose。",
+        "sour-quotes":"毎日の毒舌名言：オリジナル 374 件、毎日のチェックイン、シェアカード、TTS 読み上げ、9 テーマ、完全オフライン。",
+        "flashcard-master":"間隔反復フラッシュカード：SM-2 アルゴリズム、依存ゼロの純フロントエンド、Android APK もあり。",
+        "today-in-history":"歴史上の今日：任意の日付を閲覧・お気に入り。ローカル優先＋オンライン差分更新、オフライン内蔵データ 3 万件超。",
+        "lumocast":"Android 画面を同一 LAN の Android、iPhone、Windows、Linux へリアルタイム投映。音画同期、遅延 90ms 未満。",
+        "btc-sim":"仮想暗号資産取引アプリ：リアルタイム K 線と板、成行・指値、利確・損切り・強制決済シミュレーション。ネイティブ Java。",
+        "keyroll":"ローリングキー暗号化ツール：Android 向けローリングキー・ファイル金庫。v1.0 公開済み、継続的に堅牢化中。",
+        "luanyu-cipher":"鍵＋原文を誰にも読めない乱文に変換。PBKDF2 60 万回＋AES-256-GCM、権限ゼロ APK。",
+        "clipvault-local":"完全ローカルなクリップボード履歴金庫：コピー即保存、ホットキーで呼び出し、データは 100% 端末内、アカウントも広告もゼロ。",
+        "ripple":"オフライン優先の協働ボード：アカウント制度なし、各デバイスが完全な操作ログを保持、サーバーは中継のみで競合判定なし。",
+        "wanglinux":"WangLinux 1.0 (Aurora)：Debian 12 派生。独自署名 apt リポジトリ、パッケージ、メタパッケージ、カーネル ISO 構築キット付き。",
+        "myminiword":"サンドボックス世界 ShaHe：Java + OpenGL ES の Android ボクセルサンドボックス。歩けて掘れる世界をゼロから構築。",
+        "iDroid-Lite":"低スペック Android で現代 iOS を：tiann/iDroid の fork で、メモリ・ストレージ・描画予算に特化。2026-12-25 にアーカイブして一時停止、コードと PR は保持されいつでも再開可能。"
+      },
+      ko:{
+        "mesh":"개인 AI 메시: 휴대폰, 오래된 노트북, Raspberry Pi의 agent가 하나의 네트워크를 이룹니다. 작업은 DAG로 나뉘어 빈 사람이 맡고 산출물은 블록 델타로 회수합니다. 서드파티 의존성 제로.",
+        "flash-llama":"빠른 GGUF 안드로이드 로컬 LLM 실행기: llama.cpp 네이티브 CPU 추론과 스트리밍 출력. 네트워크 없이 모델이 휴대폰 안에서 돕니다.",
+        "linux-file-bridge":"휴대폰과 Ubuntu Linux 사이의 안전한 파일 다리: 다중 환경 게이트웨이와 MCP 서버로 휴대폰 agent가 Ubuntu, proot, Termux를 넘나들며 프로젝트에 접근합니다.",
+        "promptforge":"프롬프트 엔지니어링 작업대: AI 프롬프트 관리, 버전 관리, 테스트, 배포. 로컬 우선, 영구 무료.",
+        "mcpscope":"터미널용 MCP 서버 디버거 — MCP용 Postman. tools, resources, prompts 조회와 호출을 단일 정적 바이너리로.",
+        "github-complete-guide":"중국어 개발자를 위한 GitHub 완전 가이드: 튜토리얼 111개, 실습 39개. 입문부터 Actions, AI, DevOps, 오픈소스 협업까지.",
+        "hubtop":"GitHub용 htop: 저장소 CI 상태, issue, PR, release를 터미널 한 화면에서.",
+        "spec-guardian":"오픈소스 저장소 건강 감사 도구 — 코드 linter가 아니라 메타데이터, 문서, 빌드 재현성, 릴리스 위생을 감사합니다.",
+        "tunmap":"인트라넷 도구 매퍼: 포트를 입력하고 시작하면 공개 URL을 얻습니다. 일반 사용자를 위해 단순화한 ngrok / frp 대안.",
+        "nethole-tester":"“네트워크는 안 끊겼는데 멈추는” 순간을 포착: 패킷 손실, 지연 스파이크, TCP 블랙홀을 감지해 통신사에 보낼 증거 보고서를 만듭니다.",
+        "autohostswitch":"크로스플랫폼 hosts 관리 도구: 완전 로컬, 네트워크 제로, 단일 파일. 원클릭 스냅샷, 전환, 복원.",
+        "Portable-Sandboxer":"설치 없는 일회용 격리 세션: 어떤 프로그램에도 쓰고 버리는 격리 환경을. VM도 Docker도 아닙니다.",
+        "liteprocguard":"완전 로컬 프로세스 자원 가드: CPU 상한, 메모리 하드 임계값, 자동 강등, 초과 정책. Raspberry Pi와 Termux에서도 동작.",
+        "zenfocus":"오픈소스, 광고 없음, 오프라인 우선 집중 타이머. APK 제공. 조용히 시간을 잘 쓰도록 돕습니다.",
+        "geekbox":"안드로이드 긱 도구 상자: 기기, 앱, 미디어, 개발, 네트워크, 시스템 여섯 모듈과 AI 섹션. 네이티브 Kotlin + Jetpack Compose.",
+        "sour-quotes":"매일 독설 명언: 오리지널 374개, 매일 체크인, 공유 카드, TTS 읽기, 테마 9종, 완전 오프라인.",
+        "flashcard-master":"간격 반복 플래시카드: SM-2 알고리즘, 의존성 제로 순수 프론트엔드, 안드로이드 APK도 있습니다.",
+        "today-in-history":"역사 속 오늘: 임의 날짜 탐색과 즐겨찾기. 로컬 우선에 온라인 증분 업데이트, 오프라인 내장 데이터 3만 건 이상.",
+        "lumocast":"안드로이드 화면을 같은 LAN의 안드로이드, iPhone, Windows, Linux로 실시간 전송. 음향·영상 동기화, 지연 90ms 미만.",
+        "btc-sim":"가상 암호화폐 거래 앱: 실시간 K선과 호가창, 시장가·지정가, 익절·손절·청산 시뮬레이션. 네이티브 Java.",
+        "keyroll":"롤링 키 암호화 도구: 안드로이드용 롤링 키 파일 금고. v1.0 출시, 계속 강화 중.",
+        "luanyu-cipher":"키와 원문을 아무도 읽을 수 없는 난문으로 바꿉니다. PBKDF2 60만 회와 AES-256-GCM, 권한 제로 APK.",
+        "clipvault-local":"완전 로컬 클립보드 기록 금고: 복사 즉시 저장, 단축키로 호출, 데이터 100% 기기 내, 계정도 광고도 제로.",
+        "ripple":"오프라인 우선 협업 보드: 계정 시스템 없이 각 기기가 전체 작업 로그를 보관하고, 서버는 중계만 하며 충돌을 판단하지 않습니다.",
+        "wanglinux":"WangLinux 1.0 (Aurora): Debian 12 파생. 자체 서명 apt 저장소, 패키지, 메타패키지, 커널 ISO 빌드 키트 포함.",
+        "myminiword":"샌드박스 세계 ShaHe: Java + OpenGL ES 안드로이드 복셀 샌드박스 게임. 걷고 팔 수 있는 세계를 처음부터 구축.",
+        "iDroid-Lite":"저사양 안드로이드에서 현대 iOS를: tiann/iDroid의 fork로 메모리, 저장 공간, 렌더링 예산에 집중. 2026-12-25 아카이브해 중단, 코드와 PR은 보관되어 언제든 재개 가능."
+      }
+    };
+    var META_I18N = {
+      en:{"本地 LLM":"local LLM","跨环境":"cross-environment","本地优先 · 零依赖":"local-first · zero-dep","终端调试":"terminal debugger","双语":"bilingual","终端仪表盘":"terminal dashboard","仓库健康审计":"repo health audit","内网穿透":"tunneling","网络诊断 · 零遥测":"network diagnostics · no telemetry","纯本地 · 单文件":"fully local · single file","跨平台 · 无遥测":"cross-platform · no telemetry","完全离线":"fully offline","算法":"algorithm","离线 3 万余条":"30k+ offline entries","局域网投屏":"LAN casting","模拟交易 · 娱乐向":"simulated trading · for fun","加密":"encryption","约 30KB":"~30KB","零网络":"zero network","离线优先 · PWA":"offline-first · PWA","Debian 12 衍生":"Debian 12 derivative","低配安卓跑 iOS":"iOS on low-end Android"},
+      ja:{"本地 LLM":"ローカル LLM","跨环境":"環境横断","本地优先 · 零依赖":"ローカル優先 · 依存ゼロ","终端调试":"ターミナルデバッグ","双语":"二言語","终端仪表盘":"ターミナルダッシュボード","仓库健康审计":"リポジトリ健康監査","内网穿透":"トンネリング","网络诊断 · 零遥测":"ネットワーク診断 · テレメトリなし","纯本地 · 单文件":"完全ローカル · 単一ファイル","跨平台 · 无遥测":"クロスプラットフォーム · テレメトリなし","完全离线":"完全オフライン","算法":"アルゴリズム","离线 3 万余条":"オフライン 3 万件超","局域网投屏":"LAN 投映","模拟交易 · 娱乐向":"模擬取引 · エンタメ","加密":"暗号化","约 30KB":"約 30KB","零网络":"ネットワークゼロ","离线优先 · PWA":"オフライン優先 · PWA","Debian 12 衍生":"Debian 12 派生","低配安卓跑 iOS":"低スペック Android で iOS"},
+      ko:{"本地 LLM":"로컬 LLM","跨环境":"환경 간","本地优先 · 零依赖":"로컬 우선 · 의존성 제로","终端调试":"터미널 디버거","双语":"이중 언어","终端仪表盘":"터미널 대시보드","仓库健康审计":"저장소 건강 감사","内网穿透":"터널링","网络诊断 · 零遥测":"네트워크 진단 · 텔레메트리 없음","纯本地 · 单文件":"완전 로컬 · 단일 파일","跨平台 · 无遥测":"크로스플랫폼 · 텔레메트리 없음","完全离线":"완전 오프라인","算法":"알고리즘","离线 3 万余条":"오프라인 3만 건 이상","局域网投屏":"LAN 전송","模拟交易 · 娱乐向":"모의 거래 · 오락용","加密":"암호화","约 30KB":"약 30KB","零网络":"네트워크 제로","离线优先 · PWA":"오프라인 우선 · PWA","Debian 12 衍生":"Debian 12 파생","低配安卓跑 iOS":"저사양 안드로이드에서 iOS"}
+    };
+    function trMeta(meta){
+      if (LANG === "zh") return meta;
+      var dict = META_I18N[LANG] || {};
+      var out = meta;
+      Object.keys(dict).forEach(function(k){ out = out.split(k).join(dict[k]); });
+      return out;
+    }
+    function trStatus(status){
+      if (!status || LANG === "zh") return status || "";
+      var words = {
+        en:[["已发布","Released"],["PyPI 可装","on PyPI"],["有 APK","APK available"],["在线可读","read online"],["源码可用","source available"],["已归档 · 暂停","Archived · paused"],["娱乐模拟","entertainment sim"]],
+        ja:[["已发布","リリース済み"],["PyPI 可装","PyPI で導入可"],["有 APK","APK あり"],["在线可读","オンラインで読める"],["源码可用","ソース利用可"],["已归档 · 暂停","アーカイブ済み · 一時停止"],["娱乐模拟","エンタメ模擬"]],
+        ko:[["已发布","출시됨"],["PyPI 可装","PyPI 설치 가능"],["有 APK","APK 제공"],["在线可读","온라인 읽기"],["源码可用","소스 사용 가능"],["已归档 · 暂停","아카이브됨 · 중단"],["娱乐模拟","오락용 시뮬레이션"]]
+      }[LANG] || [];
+      var out = status;
+      words.forEach(function(pair){ out = out.split(pair[0]).join(pair[1]); });
+      return out;
+    }
+    function trDesc(p){
+      if (LANG === "zh") return p.desc;
+      return (DESC_I18N[LANG] && DESC_I18N[LANG][p.name]) || p.desc;
+    }
+
+    /* ---- translate static text nodes (originals kept for zh) ---- */
+    var textNodes = [];
+    (function collectText(){
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode: function(node){
+          var el = node.parentElement;
+          if (!el) return NodeFilter.FILTER_REJECT;
+          if (el.closest("#project-grid,#marquee-track,#terminal,#lang-bars,script,style,.nav-controls")) return NodeFilter.FILTER_REJECT;
+          return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        }
+      });
+      var node;
+      while ((node = walker.nextNode())) {
+        textNodes.push({node: node, original: node.nodeValue,
+          key: node.nodeValue.trim().replace(/\s+/g, " ")});
+      }
+    })();
+    function applyStaticText(){
+      var dict = UI[LANG] || {};
+      textNodes.forEach(function(item){
+        if (LANG === "zh") { item.node.nodeValue = item.original; return; }
+        var translated = dict[item.key];
+        if (translated === undefined) return;
+        var lead = item.original.match(/^\s*/)[0];
+        var tail = item.original.match(/\s*$/)[0];
+        item.node.nodeValue = lead + translated + tail;
+      });
+    }
+    function updateChrome(){
+      var meta = META_I18N[LANG];
+      document.title = meta.title;
+      var descEl = document.querySelector('meta[name="description"]');
+      if (descEl) descEl.setAttribute("content", meta.desc);
+      document.documentElement.lang = {zh:"zh-CN",en:"en",ja:"ja",ko:"ko"}[LANG];
+      document.documentElement.dataset.lang = LANG;
+      var searchEl = document.getElementById("search");
+      if (searchEl) {
+        searchEl.placeholder = meta.search;
+        searchEl.setAttribute("aria-label", meta.search);
+      }
+      var select = document.getElementById("lang-select");
+      if (select) select.value = LANG;
+      var styleBtn = document.getElementById("style-btn");
+      if (styleBtn) {
+        var isClaude = document.documentElement.dataset.style === "claude";
+        styleBtn.textContent = isClaude ? meta.styleClaude : meta.styleGlass;
+        styleBtn.title = meta.styleTitle;
+        styleBtn.setAttribute("aria-label", meta.styleTitle);
+        styleBtn.setAttribute("aria-pressed", isClaude ? "true" : "false");
+      }
+    }
+    applyStaticText();
+    updateChrome();
 
     /* ---- render project cards ---- */
     var grid = document.getElementById("project-grid");
     var empty = document.getElementById("empty");
     var countEl = document.getElementById("result-count");
-    PROJECTS.forEach(function(p, i){
-      var card = document.createElement("article");
-      card.className = "card reveal";
-      card.dataset.cat = p.cat;
-      card.dataset.search = (p.name + " " + p.lang + " " + p.desc + " " + (p.status||"")).toLowerCase();
-      card.style.transitionDelay = ((i % 3) * 0.08) + "s";
-      card.innerHTML =
-        '<div class="card-top"><span class="card-icon" aria-hidden="true">' +
-          p.name.replace(/[^A-Za-z]/g,"").charAt(0).toUpperCase() +
-        '</span><span class="card-meta">' + p.lang + "<br>" + p.meta + "</span></div>" +
-        "<h3>" + p.name + "</h3><p>" + p.desc + "</p>" +
-        '<span class="status' + (p.status && p.status.indexOf("实验")===0 ? " status-exp" : "") + '">' + (p.status||"") + "</span>" +
-        '<a class="card-link" rel="noopener" href="https://github.com/wangzi5151/' + p.name + '">在 GitHub 查看</a>';
-      grid.appendChild(card);
-    });
+    function renderCards(markIn){
+      grid.innerHTML = "";
+      PROJECTS.forEach(function(p, i){
+        var card = document.createElement("article");
+        card.className = "card reveal" + (markIn ? " in" : "");
+        card.dataset.cat = p.cat;
+        var allDesc = [p.desc,
+          DESC_I18N.en[p.name] || "", DESC_I18N.ja[p.name] || "", DESC_I18N.ko[p.name] || ""].join(" ");
+        card.dataset.search = (p.name + " " + p.lang + " " + allDesc + " " + (p.status||"")).toLowerCase();
+        card.style.transitionDelay = ((i % 3) * 0.08) + "s";
+        var archivedOrExp = p.status && (p.status.indexOf("实验")===0 || p.status.indexOf("已归档")===0);
+        card.innerHTML =
+          '<div class="card-top"><span class="card-icon" aria-hidden="true">' +
+            p.name.replace(/[^A-Za-z]/g,"").charAt(0).toUpperCase() +
+          '</span><span class="card-meta">' + p.lang + "<br>" + trMeta(p.meta) + "</span></div>" +
+          "<h3>" + p.name + "</h3><p>" + trDesc(p) + "</p>" +
+          '<span class="status' + (archivedOrExp ? " status-exp" : "") + '">' + trStatus(p.status) + "</span>" +
+          '<a class="card-link" rel="noopener" href="https://github.com/wangzi5151/' + p.name + '">' + META_I18N[LANG].view + "</a>";
+        grid.appendChild(card);
+      });
+    }
+    renderCards(false);
 
     /* ---- marquee ---- */
     var track = document.getElementById("marquee-track");
@@ -855,7 +1397,7 @@
         }
       });
       empty.classList.toggle("show", shown === 0);
-      countEl.textContent = "显示 " + shown + " / " + PROJECTS.length + " 个项目";
+      countEl.textContent = META_I18N[LANG].count(shown, PROJECTS.length);
     }
     document.querySelectorAll(".filter-btn").forEach(function(btn){
       btn.addEventListener("click", function(){
@@ -1009,6 +1551,34 @@
     toTop.addEventListener("click", function(){
       window.scrollTo({top: 0, behavior: reduced ? "auto" : "smooth"});
     });
+
+    /* ---- language + style controls ---- */
+    function applyLanguage(next){
+      if (["zh","en","ja","ko"].indexOf(next) === -1) return;
+      LANG = next;
+      try { localStorage.setItem("wangzi-lang", LANG); } catch(e){}
+      applyStaticText();
+      updateChrome();
+      renderCards(true);
+      applyFilter(false);
+      if (typeof lines !== "undefined" && lines[5]) {
+        lines[5].html = '<span class="dim">' + META_I18N[LANG].termComment + "</span>";
+        if (reduced) renderTerm(lines, null);
+      }
+    }
+    document.getElementById("lang-select").addEventListener("change", function(e){
+      applyLanguage(e.target.value);
+    });
+    document.getElementById("style-btn").addEventListener("click", function(){
+      var next = document.documentElement.dataset.style === "claude" ? "glass" : "claude";
+      document.documentElement.dataset.style = next;
+      try { localStorage.setItem("wangzi-style", next); } catch(e){}
+      updateChrome();
+    });
+    if (LANG !== "zh" && typeof lines !== "undefined" && lines[5]) {
+      lines[5].html = '<span class="dim">' + META_I18N[LANG].termComment + "</span>";
+      if (reduced) renderTerm(lines, null);
+    }
   </script>
 </body>
 </html>
