@@ -106,7 +106,7 @@
     @keyframes glow-spin{to{transform:rotate(360deg)}}
     .stage{position:relative;z-index:1;background:linear-gradient(160deg,#201f1d,var(--dark) 55%);border:1px solid #33322f;border-radius:26px;padding:clamp(22px,4vw,44px);text-align:left;color:#e8e6dc;box-shadow:0 36px 80px rgba(20,20,19,.24);transform-style:preserve-3d;transition:transform .35s ease}
     .chip{position:absolute;z-index:2;font-family:var(--mono);font-size:12.5px;color:var(--ink);background:rgba(250,249,245,.94);border:1px solid var(--hairline);border-radius:999px;padding:6px 13px;box-shadow:0 12px 28px rgba(20,20,19,.13);animation:float-chip 5.2s ease-in-out infinite}
-    .chip-a{left:-16px;top:34px}.chip-b{right:-12px;top:96px;animation-delay:-1.6s}.chip-c{left:26px;bottom:-16px;animation-delay:-3.1s}.chip-d{right:44px;bottom:-16px;animation-delay:-.8s}
+    .chip-a{left:26px;top:-16px}.chip-b{right:26px;top:-16px;animation-delay:-1.6s}.chip-c{left:26px;bottom:-16px;animation-delay:-3.1s}.chip-d{right:44px;bottom:-16px;animation-delay:-.8s}
     @keyframes float-chip{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-11px) rotate(1.4deg)}}
     .stage-head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:baseline;justify-content:space-between;border-bottom:1px solid #33322f;padding-bottom:18px;margin-bottom:24px}
     .stage-title{font-family:var(--serif);font-size:27px;color:#faf9f5}
@@ -1161,6 +1161,13 @@
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 
+
+    var ARIA_I18N = {
+      zh:{nav:"主导航",lang:"语言 / Language",mesh:"手机、旧笔记本、树莓派与台式机连成一张网，共同执行任务",term:"mesh 安装演示",stats:"项目数据",filter:"项目分类筛选",top:"回到顶部"},
+      en:{nav:"Main navigation",lang:"Language",mesh:"Phone, old laptop, Raspberry Pi and desktop connected as one network, running tasks together",term:"mesh install demo",stats:"Project numbers",filter:"Filter projects by category",top:"Back to top"},
+      ja:{nav:"メインナビゲーション",lang:"言語",mesh:"スマホ、古いノート PC、Raspberry Pi、デスクトップが一つのネットワークにつながり、共同でタスクを実行",term:"mesh インストールデモ",stats:"プロジェクトの数字",filter:"カテゴリでプロジェクトを絞り込む",top:"トップへ戻る"},
+      ko:{nav:"주 탐색",lang:"언어",mesh:"휴대폰, 오래된 노트북, Raspberry Pi, 데스크톱이 하나의 네트워크로 연결되어 함께 작업 실행",term:"mesh 설치 데모",stats:"프로젝트 수치",filter:"카테고리별 프로젝트 필터",top:"맨 위로"}
+    };
     var DESC_I18N = {
       en:{
         "mesh":"A personal AI mesh: agents on a phone, old laptop and Raspberry Pi form one network — tasks split into a DAG, whoever is free takes them, artifacts return as block-level deltas. Zero third-party dependencies.",
@@ -1318,6 +1325,15 @@
         searchEl.placeholder = meta.search;
         searchEl.setAttribute("aria-label", meta.search);
       }
+      var aria = ARIA_I18N[LANG];
+      var setAria = function(sel, val){ var el = document.querySelector(sel); if (el) el.setAttribute("aria-label", val); };
+      setAria(".nav", aria.nav);
+      setAria("#lang-select", aria.lang);
+      setAria(".mesh-art", aria.mesh);
+      setAria("#terminal", aria.term);
+      setAria(".stats", aria.stats);
+      setAria(".toolbar", aria.filter);
+      setAria("#to-top", aria.top);
       var select = document.getElementById("lang-select");
       if (select) select.value = LANG;
       var styleBtn = document.getElementById("style-btn");
